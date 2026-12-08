@@ -1,0 +1,785 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../../images/tb_logo_circle.png">
+  <title>T&amp;BEDU LMS — 페이지·회차별 영상 설정</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#133625',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E4B35',
+        'on-primary-container': '#DCECE2',
+        'secondary': '#8A5A19',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4E4CE',
+        'on-secondary-container': '#4A2D05',
+        'tertiary': '#6D3B47',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F6F2',
+        'on-background': '#191C1A',
+        'surface': '#F7F6F2',
+        'surface-dim': '#DCDAD3',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EFEA',
+        'surface-container': '#EAE8E2',
+        'surface-container-high': '#E4E2DC',
+        'surface-container-highest': '#DDDAD3',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DCE5DE',
+        'on-surface-variant': '#3D4640',
+        'outline': '#6B726D',
+        'outline-variant': '#C2C7C1',
+        'inverse-surface': '#1B241F',
+        'inverse-on-surface': '#F1EFEA',
+        'inverse-primary': '#89C9A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    /* ==========================================================================
+       [사용자 커스텀 설정 영역 - 색상 및 기본 스타일 수정]
+       자주 바꾸는 색상이나 여백은 아래 주석을 참고해 값을 직접 수정하세요.
+       전체 테마 색상은 프로젝트 루트의 tailwind.config.js 에서도 일괄 변경할 수 있습니다.
+       ========================================================================== */
+    :root {
+      --tbe-primary-color: #133625;   /* 학원 로고 딥 그린 (주요 버튼, 활성 카테고리) */
+      --tbe-accent-color: #8A5A19;    /* 학원 웜 브라스 포인트 (회차 배지) */
+      --tbe-surface-bg: #F7F6F2;      /* 전체 배경색 (로고 아이보리 톤) */
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ==================== 공통 상단 네비게이션 (App Shell) ==================== -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../admin-dashboard/AdminDashboard.html" aria-label="관리자 홈으로 이동" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity duration-state-change">
+            <span class="inline-flex w-9 h-9 rounded-full overflow-hidden border border-outline-variant shrink-0"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDQpY7GvJ9vuyqvwvNJwakaDR3B5OQyEFL_flw1y2od7eM9UgjPqhhnoTErV94DMAH4nmIJVEdw_mMNAs_Dh9hdtgHc67lj3m2ubXMnWBZx_p5abFya2H4E3COhw0voJuPi-BEjlAhTcsJq8yo7j9TarjWoV5xIdqRFXLINNdIY4_zjk-ISnUh3PDustpfeSVLs72CAu0AjF4IQyIPPKhdgvJAocz4csZduyBMtyP0ytOSioYL9p1-QZw" alt="T&amp;B 학원 로고" class="w-full h-full object-contain"></span>
+            <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface tracking-tight">T&amp;BEDU LMS</span>
+          </a>
+
+          <nav aria-label="주 메뉴" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="../member-player/MemberPlayer.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">영상 라이브러리</span>
+            </a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">관리자 콘솔</span>
+            </a>
+            <a href="../page-settings/PageSettings.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-surface-variant text-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">페이지 설정</span>
+            </a>
+            <a href="../site-builder/SiteBuilder.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">화면 편집기</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../member-portal/MemberPortal.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-md">회원용 미리보기</span>
+          </a>
+
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">최고 관리자</span>
+          </span>
+
+          <a href="../login-gate/LoginGate.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">로그아웃</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 모바일 전용 보조 네비게이션 -->
+      <nav aria-label="모바일 메뉴" class="flex md:hidden items-center gap-gutter-xs px-gutter-md pb-3 border-t border-outline-variant pt-2 overflow-x-auto">
+        <a href="../member-player/MemberPlayer.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">영상 라이브러리</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">관리자 콘솔</span>
+        </a>
+        <a href="../page-settings/PageSettings.html" aria-current="page" class="px-gutter-md py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">페이지 설정</span>
+        </a>
+        <a href="../site-builder/SiteBuilder.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">화면 편집기</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ==================== 메인 콘텐츠 ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg pt-gutter-lg md:pt-gutter-xl pb-24 flex flex-col gap-gutter-xl">
+
+      <!-- 상단 타이틀 + 계층 경로 안내 -->
+      <section aria-labelledby="page-settings-heading" class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">카테고리</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">세부 페이지</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">회차별 다중 영상 배치</span>
+          </div>
+          <h1 id="page-settings-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">
+            페이지·회차별 영상 설정
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-balance">
+            카테고리 아래에 세부 페이지를 만들고, 각 회차 하위에 여러 영상을 순서대로 배치합니다.
+          </p>
+        </div>
+
+        <button id="save-all-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">save</span>
+          <span data-design-text-token="label-lg">페이지 구성 저장</span>
+        </button>
+      </section>
+
+      <!-- ==================== 2단 계층 구조: 좌측 카테고리/세부페이지 트리 + 우측 회차별 영상 편집 ==================== -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- 좌측 컬럼 (4칸): 1단계 카테고리 & 2단계 세부 페이지 목록 -->
+        <aside aria-label="카테고리 및 세부 페이지 목록" class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+          <!-- 1단계: 상위 메뉴 (카테고리 순서 및 이름 수정) -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md">상위 메뉴</span>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">카테고리</h2>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums" id="category-count-label">3개</span>
+            </div>
+
+            <div id="category-list" class="flex flex-col gap-gutter-xs">
+              <!-- JS로 상위 메뉴(카테고리) 순서 이동/이름 수정 가능하게 렌더링 -->
+            </div>
+
+            <form id="add-category-form" class="flex items-center gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <input id="new-category-input" type="text" placeholder="새 카테고리 이름" class="flex-1 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="submit" class="px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change shrink-0">
+                <span data-design-text-token="label-md">추가</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- 2단계: 하위 메뉴 (선택된 카테고리의 세부 페이지 순서·관리) -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">하위 메뉴</span>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">세부 페이지</h2>
+              </div>
+              <button id="add-subpage-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+                <span data-design-text-token="label-md">새 페이지</span>
+              </button>
+            </div>
+
+            <div id="subpage-list" class="flex flex-col gap-gutter-xs">
+              <!-- JS로 선택된 상위 카테고리의 하위 메뉴(세부 페이지) 렌더링 -->
+            </div>
+          </section>
+
+        </aside>
+
+        <!-- 우측 컬럼 (8칸): 3단계 세부 페이지 기본 정보 & 회차별 다중 영상 정리 -->
+        <section aria-label="세부 페이지 및 회차별 영상 편집" class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- 세부 페이지 기본 정보 (제목, 상위 카테고리 이동, 전용 도메인) -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">tune</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">세부 페이지 기본 설정</h2>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-md w-fit">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <span data-design-text-token="label-md">승인 회원 공개 중</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">세부 페이지 제목</span>
+                <input id="subpage-title-input" type="text" value="1주차: 스튜디오 셋업 및 전용 도메인 이해" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">세부 페이지 전용 도메인</span>
+                <input id="subpage-domain-input" type="text" value="tbeudlms.kr/p/week-01-setup" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-primary tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="md:col-span-2 flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">소속 상위 메뉴 (카테고리 변경 시 자동 이동)</span>
+                <select id="subpage-parent-select" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <!-- JS로 카테고리 목록 채움 -->
+                </select>
+              </label>
+
+              <!-- 카테고리 접근 허용 회원 권한 설정 -->
+              <div class="md:col-span-2 pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">lock_person</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">이 카테고리 접근 허용 회원</span>
+                  </div>
+                  <span id="access-count-badge" data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-md tabular-nums">선택된 2명만 입장 가능</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant cursor-pointer">
+                    <input type="checkbox" value="김지훈" checked class="cat-member-check rounded border-outline-variant text-primary focus:ring-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">김지훈 (jihoon.kim@tbeudlms.kr)</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant cursor-pointer">
+                    <input type="checkbox" value="박서연" checked class="cat-member-check rounded border-outline-variant text-primary focus:ring-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">박서연 (seoyeon.park@studio.kr)</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant cursor-pointer">
+                    <input type="checkbox" value="이도현" class="cat-member-check rounded border-outline-variant text-primary focus:ring-primary">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">이도현 (dohyun.lee@partner.kr)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3단계: 회차별 영상 정리 (회차 하위로 여러 개 영상 등록) -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  3. 회차별 영상 정리
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  각 회차 아래에 여러 개의 영상을 등록하고 노출 순서를 관리합니다.
+                </p>
+              </div>
+              <button id="add-episode-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">playlist_add</span>
+                <span data-design-text-token="label-md">새 회차 추가</span>
+              </button>
+            </div>
+
+            <!-- 회차 아코디언/카드 컨테이너 -->
+            <div id="episodes-container" class="flex flex-col gap-gutter-md">
+              <!-- JS로 회차 및 하위 다중 영상 목록 렌더링 -->
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- ==================== 공통 하단 푸터 ==================== -->
+    <footer class="bg-surface-container-low border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+        <p data-design-text-token="body-md" class="font-body text-body-md">T&amp;BEDU LMS · 승인 회원 전용 비공개 영상 플랫폼</p>
+        <p data-design-text-token="label-md" class="font-label text-label-md tabular-nums">v1.0 · Private Domain Player</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- 저장 알림 토스트 -->
+  <div id="settings-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-full bg-inverse-surface text-inverse-on-surface font-label text-label-md shadow-lg">
+    페이지 및 회차 구성이 저장되었습니다.
+  </div>
+
+  <script>
+    /* ==========================================================================
+       [사용자 커스텀 설정 영역 - 카테고리, 세부 페이지, 회차별 영상 초기 데이터]
+       카테고리 -> 세부 페이지 -> 회차 -> 다중 영상 구조를 아래 데이터에서 직접 수정할 수 있습니다.
+       ========================================================================== */
+    const AVAILABLE_VIDEOS = [
+      { id: "v1", title: "2026 스튜디오 비공개 런칭 시연", domain: "tbeudlms.kr/v/studio-launch-26", duration: "14:28" },
+      { id: "v2", title: "디자인 시스템 컬러·폰트 리뷰", domain: "tbeudlms.kr/v/design-workshop-12", duration: "22:10" },
+      { id: "v3", title: "하드웨어 컨트롤러 펌웨어 테스트", domain: "tbeudlms.kr/v/audio-controller-demo", duration: "09:45" },
+      { id: "v4", title: "승인 회원 전용 플레이어 이용 안내", domain: "tbeudlms.kr/v/member-guide-01", duration: "05:12" }
+    ];
+
+    const PAGE_TREE = {
+      "cat-curriculum": {
+        name: "기초 커리큘럼",
+        subpages: [
+          {
+            id: "sp-1",
+            title: "1주차: 스튜디오 셋업 및 전용 도메인 이해",
+            domain: "tbeudlms.kr/p/week-01-setup",
+            episodes: [
+              {
+                id: "ep-1",
+                title: "1회차 · 오리엔테이션 및 환경 세팅",
+                videos: [
+                  { title: "승인 회원 전용 플레이어 이용 안내", domain: "tbeudlms.kr/v/member-guide-01", duration: "05:12" },
+                  { title: "2026 스튜디오 비공개 런칭 시연", domain: "tbeudlms.kr/v/studio-launch-26", duration: "14:28" }
+                ]
+              },
+              {
+                id: "ep-2",
+                title: "2회차 · 장비 연동 및 테스트",
+                videos: [
+                  { title: "하드웨어 컨트롤러 펌웨어 테스트", domain: "tbeudlms.kr/v/audio-controller-demo", duration: "09:45" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "sp-2",
+            title: "2주차: 디자인 시스템 실전 적용",
+            domain: "tbeudlms.kr/p/week-02-design",
+            episodes: [
+              {
+                id: "ep-3",
+                title: "1회차 · 컬러와 타이포그래피 정리",
+                videos: [
+                  { title: "디자인 시스템 컬러·폰트 리뷰", domain: "tbeudlms.kr/v/design-workshop-12", duration: "22:10" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "cat-workshop": {
+        name: "심화 특강",
+        subpages: [
+          {
+            id: "sp-3",
+            title: "특강: 비공개 스트리밍 아키텍처",
+            domain: "tbeudlms.kr/p/special-streaming",
+            episodes: [
+              {
+                id: "ep-4",
+                title: "1회차 · 더미 플레이어 구조 분석",
+                videos: [
+                  { title: "2026 스튜디오 비공개 런칭 시연", domain: "tbeudlms.kr/v/studio-launch-26", duration: "14:28" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "cat-guide": {
+        name: "수강 가이드",
+        subpages: [
+          {
+            id: "sp-4",
+            title: "신규 회원 첫 방문 안내",
+            domain: "tbeudlms.kr/p/welcome-guide",
+            episodes: [
+              {
+                id: "ep-5",
+                title: "1회차 · 로그인 및 승인 절차",
+                videos: [
+                  { title: "승인 회원 전용 플레이어 이용 안내", domain: "tbeudlms.kr/v/member-guide-01", duration: "05:12" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    let CATEGORY_ORDER = ["cat-curriculum", "cat-workshop", "cat-guide"];
+    let activeCatId = "cat-curriculum";
+    let activeSubpageId = "sp-1";
+
+    const categoryListEl = document.getElementById("category-list");
+    const categoryCountEl = document.getElementById("category-count-label");
+    const subpageListEl = document.getElementById("subpage-list");
+    const parentSelectEl = document.getElementById("subpage-parent-select");
+    const episodesContainerEl = document.getElementById("episodes-container");
+    const titleInputEl = document.getElementById("subpage-title-input");
+    const domainInputEl = document.getElementById("subpage-domain-input");
+    const toastEl = document.getElementById("settings-toast");
+
+    const showToast = (msg) => {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      setTimeout(() => toastEl.classList.add("hidden"), 2200);
+    };
+
+    const getActiveSubpage = () => {
+      const cat = PAGE_TREE[activeCatId];
+      if (!cat) return null;
+      return cat.subpages.find(s => s.id === activeSubpageId) || cat.subpages[0] || null;
+    };
+
+    const renderCategories = () => {
+      categoryListEl.innerHTML = "";
+      categoryCountEl.textContent = `${CATEGORY_ORDER.length}개`;
+      parentSelectEl.innerHTML = "";
+
+      CATEGORY_ORDER.forEach((catId, idx) => {
+        const cat = PAGE_TREE[catId];
+        if (!cat) return;
+        const isActive = catId === activeCatId;
+
+        const opt = document.createElement("option");
+        opt.value = catId;
+        opt.textContent = cat.name;
+        if (isActive) opt.selected = true;
+        parentSelectEl.appendChild(opt);
+
+        const row = document.createElement("div");
+        row.className = isActive
+          ? "flex items-center justify-between gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-surface-variant text-primary"
+          : "flex items-center justify-between gap-gutter-xs px-3 py-2 rounded-DEFAULT hover:bg-surface-container-low text-on-surface";
+
+        row.innerHTML = `
+          <button type="button" data-cat-id="${catId}" class="cat-select-btn flex-1 text-left min-w-0">
+            <span class="font-label text-label-lg block truncate">${cat.name}</span>
+            <span class="font-label text-label-md ${isActive ? "text-primary" : "text-on-surface-variant"} tabular-nums">하위 ${cat.subpages.length}개</span>
+          </button>
+          <div class="flex items-center gap-0.5 shrink-0">
+            <button type="button" data-cat-idx="${idx}" data-dir="-1" aria-label="카테고리 위로" class="cat-move-btn p-1 rounded hover:bg-surface-container text-on-surface-variant" ${idx === 0 ? "disabled" : ""}>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_upward</span>
+            </button>
+            <button type="button" data-cat-idx="${idx}" data-dir="1" aria-label="카테고리 아래로" class="cat-move-btn p-1 rounded hover:bg-surface-container text-on-surface-variant" ${idx === CATEGORY_ORDER.length - 1 ? "disabled" : ""}>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_downward</span>
+            </button>
+            <button type="button" data-cat-id="${catId}" aria-label="카테고리 이름 수정" class="cat-rename-btn p-1 rounded hover:bg-surface-container text-on-surface-variant">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit</span>
+            </button>
+          </div>
+        `;
+        categoryListEl.appendChild(row);
+      });
+    };
+
+    const renderSubpages = () => {
+      const cat = PAGE_TREE[activeCatId];
+      if (!cat) return;
+      subpageListEl.innerHTML = "";
+      cat.subpages.forEach((sp, idx) => {
+        const isActive = sp.id === activeSubpageId;
+        const row = document.createElement("div");
+        row.className = isActive
+          ? "flex items-center justify-between gap-gutter-xs px-3 py-2 rounded-DEFAULT bg-surface-variant text-primary"
+          : "flex items-center justify-between gap-gutter-xs px-3 py-2 rounded-DEFAULT hover:bg-surface-container-low text-on-surface";
+
+        row.innerHTML = `
+          <button type="button" data-sp-id="${sp.id}" class="sp-select-btn flex-1 flex flex-col gap-0.5 text-left min-w-0">
+            <span class="font-label text-label-lg truncate">${sp.title}</span>
+            <span class="font-label text-label-sm ${isActive ? "text-primary" : "text-on-surface-variant"} tabular-nums">${sp.episodes.length}개 회차 · ${sp.domain}</span>
+          </button>
+          <div class="flex items-center gap-0.5 shrink-0">
+            <button type="button" data-sp-idx="${idx}" data-dir="-1" aria-label="세부 페이지 위로" class="sp-move-btn p-1 rounded hover:bg-surface-container text-on-surface-variant" ${idx === 0 ? "disabled" : ""}>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_upward</span>
+            </button>
+            <button type="button" data-sp-idx="${idx}" data-dir="1" aria-label="세부 페이지 아래로" class="sp-move-btn p-1 rounded hover:bg-surface-container text-on-surface-variant" ${idx === cat.subpages.length - 1 ? "disabled" : ""}>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_downward</span>
+            </button>
+          </div>
+        `;
+        subpageListEl.appendChild(row);
+      });
+    };
+
+    const renderActiveSubpageDetail = () => {
+      const sp = getActiveSubpage();
+      if (!sp) return;
+      titleInputEl.value = sp.title;
+      domainInputEl.value = sp.domain;
+      parentSelectEl.value = activeCatId;
+
+      episodesContainerEl.innerHTML = "";
+      sp.episodes.forEach((ep, epIdx) => {
+        const card = document.createElement("div");
+        card.className = "border border-outline-variant rounded-md bg-surface-container-low p-gutter-md flex flex-col gap-gutter-md";
+
+        const videoOptions = AVAILABLE_VIDEOS.map(v => `<option value="${v.id}">${v.title} (${v.duration})</option>`).join("");
+
+        const videoRows = ep.videos.map((v, vIdx) => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-gutter-md py-2.5">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="font-label text-label-md text-secondary tabular-nums shrink-0">${vIdx + 1}</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body text-body-md text-on-surface">${v.title}</span>
+                <span class="font-label text-label-sm text-primary tabular-nums">${v.domain} · ${v.duration}</span>
+              </div>
+            </div>
+            <button type="button" data-ep-idx="${epIdx}" data-v-idx="${vIdx}" class="remove-video-btn self-end sm:self-center px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md hover:opacity-90 transition-opacity duration-state-change shrink-0">
+              제외
+            </button>
+          </div>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-title text-title-md text-on-surface">${ep.title}</span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md tabular-nums">영상 ${ep.videos.length}개</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">${videoRows || '<p class="font-body text-body-md text-on-surface-variant">등록된 영상이 없습니다. 아래에서 영상을 추가하세요.</p>'}</div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+            <select class="ep-video-select flex-1 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              ${videoOptions}
+            </select>
+            <button type="button" data-ep-idx="${epIdx}" class="add-video-to-ep-btn px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change shrink-0">
+              + 이 회차에 영상 추가
+            </button>
+          </div>
+        `;
+        episodesContainerEl.appendChild(card);
+      });
+    };
+
+    // 상위 메뉴(카테고리) 선택 · 순서 변경 · 이름 수정
+    categoryListEl.addEventListener("click", (e) => {
+      const selectBtn = e.target.closest(".cat-select-btn");
+      const moveBtn = e.target.closest(".cat-move-btn");
+      const renameBtn = e.target.closest(".cat-rename-btn");
+
+      if (selectBtn) {
+        activeCatId = selectBtn.dataset.catId;
+        activeSubpageId = PAGE_TREE[activeCatId].subpages[0]?.id || "";
+        renderCategories();
+        renderSubpages();
+        renderActiveSubpageDetail();
+      } else if (moveBtn) {
+        const idx = Number(moveBtn.dataset.catIdx);
+        const dir = Number(moveBtn.dataset.dir);
+        const targetIdx = idx + dir;
+        if (targetIdx < 0 || targetIdx >= CATEGORY_ORDER.length) return;
+        [CATEGORY_ORDER[idx], CATEGORY_ORDER[targetIdx]] = [CATEGORY_ORDER[targetIdx], CATEGORY_ORDER[idx]];
+        renderCategories();
+        showToast("카테고리 노출 순서를 변경했습니다.");
+      } else if (renameBtn) {
+        const catId = renameBtn.dataset.catId;
+        const nextName = window.prompt("새 카테고리 이름을 입력하세요.", PAGE_TREE[catId].name);
+        if (nextName && nextName.trim()) {
+          PAGE_TREE[catId].name = nextName.trim();
+          renderCategories();
+          showToast("카테고리 이름을 수정했습니다.");
+        }
+      }
+    });
+
+    // 하위 메뉴(세부 페이지) 선택 · 순서 변경
+    subpageListEl.addEventListener("click", (e) => {
+      const selectBtn = e.target.closest(".sp-select-btn");
+      const moveBtn = e.target.closest(".sp-move-btn");
+
+      if (selectBtn) {
+        activeSubpageId = selectBtn.dataset.spId;
+        renderSubpages();
+        renderActiveSubpageDetail();
+      } else if (moveBtn) {
+        const cat = PAGE_TREE[activeCatId];
+        const idx = Number(moveBtn.dataset.spIdx);
+        const dir = Number(moveBtn.dataset.dir);
+        const targetIdx = idx + dir;
+        if (targetIdx < 0 || targetIdx >= cat.subpages.length) return;
+        [cat.subpages[idx], cat.subpages[targetIdx]] = [cat.subpages[targetIdx], cat.subpages[idx]];
+        renderSubpages();
+        showToast("세부 페이지 순서를 변경했습니다.");
+      }
+    });
+
+    // 세부 페이지의 소속 상위 카테고리 변경(이동)
+    parentSelectEl.addEventListener("change", () => {
+      const targetCatId = parentSelectEl.value;
+      if (targetCatId === activeCatId) return;
+      const oldCat = PAGE_TREE[activeCatId];
+      const idx = oldCat.subpages.findIndex(s => s.id === activeSubpageId);
+      if (idx === -1) return;
+      const [moved] = oldCat.subpages.splice(idx, 1);
+      PAGE_TREE[targetCatId].subpages.push(moved);
+      activeCatId = targetCatId;
+      activeSubpageId = moved.id;
+      renderCategories();
+      renderSubpages();
+      renderActiveSubpageDetail();
+      showToast(`세부 페이지를 '${PAGE_TREE[targetCatId].name}' 하위로 이동했습니다.`);
+    });
+
+    // 새 카테고리 추가
+    document.getElementById("add-category-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("new-category-input");
+      const name = input.value.trim();
+      if (!name) return;
+      const newId = "cat-" + Date.now();
+      PAGE_TREE[newId] = {
+        name,
+        subpages: [{
+          id: "sp-" + Date.now(),
+          title: `${name} 첫 번째 페이지`,
+          domain: `tbeudlms.kr/p/${newId}`,
+          episodes: [{ id: "ep-" + Date.now(), title: "1회차 · 기본 영상 목록", videos: [] }]
+        }]
+      };
+      CATEGORY_ORDER.push(newId);
+      activeCatId = newId;
+      activeSubpageId = PAGE_TREE[newId].subpages[0].id;
+      input.value = "";
+      renderCategories();
+      renderSubpages();
+      renderActiveSubpageDetail();
+      showToast(`상위 카테고리 '${name}'이(가) 추가되었습니다.`);
+    });
+
+    // 새 세부 페이지 추가
+    document.getElementById("add-subpage-btn").addEventListener("click", () => {
+      const cat = PAGE_TREE[activeCatId];
+      if (!cat) return;
+      const nextNum = cat.subpages.length + 1;
+      const newSp = {
+        id: "sp-" + Date.now(),
+        title: `${cat.name} ${nextNum}강 세부 페이지`,
+        domain: `tbeudlms.kr/p/${activeCatId}-${nextNum}`,
+        episodes: [{ id: "ep-" + Date.now(), title: "1회차 · 기본 영상", videos: [] }]
+      };
+      cat.subpages.push(newSp);
+      activeSubpageId = newSp.id;
+      renderCategories();
+      renderSubpages();
+      renderActiveSubpageDetail();
+      showToast("새 하위 세부 페이지가 추가되었습니다.");
+    });
+
+    // 새 회차 추가
+    document.getElementById("add-episode-btn").addEventListener("click", () => {
+      const sp = getActiveSubpage();
+      if (!sp) return;
+      const nextEp = sp.episodes.length + 1;
+      sp.episodes.push({
+        id: "ep-" + Date.now(),
+        title: `${nextEp}회차 · 추가 영상 묶음`,
+        videos: []
+      });
+      renderSubpages();
+      renderActiveSubpageDetail();
+      showToast(`${nextEp}회차가 추가되었습니다.`);
+    });
+
+    // 회차에 영상 추가 / 제외 이벤트 위임
+    episodesContainerEl.addEventListener("click", (e) => {
+      const addBtn = e.target.closest(".add-video-to-ep-btn");
+      const removeBtn = e.target.closest(".remove-video-btn");
+      const sp = getActiveSubpage();
+      if (!sp) return;
+
+      if (addBtn) {
+        const epIdx = Number(addBtn.dataset.epIdx);
+        const selectEl = addBtn.parentElement.querySelector(".ep-video-select");
+        const video = AVAILABLE_VIDEOS.find(v => v.id === selectEl.value);
+        if (!video) return;
+        sp.episodes[epIdx].videos.push({ ...video });
+        renderActiveSubpageDetail();
+        showToast("선택한 회차에 영상을 추가했습니다.");
+      } else if (removeBtn) {
+        const epIdx = Number(removeBtn.dataset.epIdx);
+        const vIdx = Number(removeBtn.dataset.vIdx);
+        sp.episodes[epIdx].videos.splice(vIdx, 1);
+        renderActiveSubpageDetail();
+        showToast("회차에서 영상을 제외했습니다.");
+      }
+    });
+
+    // 제목/도메인 수정 반영 및 저장
+    document.getElementById("save-all-btn").addEventListener("click", () => {
+      const sp = getActiveSubpage();
+      if (sp) {
+        sp.title = titleInputEl.value.trim() || sp.title;
+        sp.domain = domainInputEl.value.trim() || sp.domain;
+        renderSubpages();
+      }
+      showToast("페이지 및 회차 구성이 저장되었습니다.");
+    });
+
+    // 카테고리 접근 허용 회원 수 실시간 업데이트
+    document.querySelectorAll(".cat-member-check").forEach(cb => {
+      cb.addEventListener("change", () => {
+        const count = document.querySelectorAll(".cat-member-check:checked").length;
+        document.getElementById("access-count-badge").textContent = count > 0 ? `선택된 ${count}명만 입장 가능` : "접근 허용 회원 없음";
+      });
+    });
+
+    // 초기 렌더링
+    renderCategories();
+    renderSubpages();
+    renderActiveSubpageDetail();
+  </script>
+
+
+</body></html>

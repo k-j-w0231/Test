@@ -1,0 +1,582 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../../images/tb_logo_circle.png">
+  <title>T&amp;BEDU LMS — 사이트 화면 드래그 앤 드롭 편집기</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#133625',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E4B35',
+        'on-primary-container': '#DCECE2',
+        'secondary': '#8A5A19',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4E4CE',
+        'on-secondary-container': '#4A2D05',
+        'tertiary': '#6D3B47',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F6F2',
+        'on-background': '#191C1A',
+        'surface': '#F7F6F2',
+        'surface-dim': '#DCDAD3',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EFEA',
+        'surface-container': '#EAE8E2',
+        'surface-container-high': '#E4E2DC',
+        'surface-container-highest': '#DDDAD3',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DCE5DE',
+        'on-surface-variant': '#3D4640',
+        'outline': '#6B726D',
+        'outline-variant': '#C2C7C1',
+        'inverse-surface': '#1B241F',
+        'inverse-on-surface': '#F1EFEA',
+        'inverse-primary': '#89C9A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    /* ==========================================================================
+       [사용자 커스텀 설정 영역 - 색상 및 기본 스타일 수정]
+       자주 바꾸는 색상이나 여백은 아래 주석을 참고해 값을 직접 수정하세요.
+       전체 테마 색상은 프로젝트 루트의 tailwind.config.js 에서도 일괄 변경할 수 있습니다.
+       ========================================================================== */
+    :root {
+      --tbe-primary-color: #133625;   /* 학원 로고 딥 그린 (선택된 블록 테두리, 저장 버튼) */
+      --tbe-accent-color: #8A5A19;    /* 학원 웜 브라스 포인트 */
+      --tbe-surface-bg: #F7F6F2;      /* 전체 배경색 (로고 아이보리 톤) */
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ==================== 공통 상단 네비게이션 (App Shell) ==================== -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../admin-dashboard/AdminDashboard.html" aria-label="관리자 홈으로 이동" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity duration-state-change">
+            <span class="inline-flex w-9 h-9 rounded-full overflow-hidden border border-outline-variant shrink-0"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDQpY7GvJ9vuyqvwvNJwakaDR3B5OQyEFL_flw1y2od7eM9UgjPqhhnoTErV94DMAH4nmIJVEdw_mMNAs_Dh9hdtgHc67lj3m2ubXMnWBZx_p5abFya2H4E3COhw0voJuPi-BEjlAhTcsJq8yo7j9TarjWoV5xIdqRFXLINNdIY4_zjk-ISnUh3PDustpfeSVLs72CAu0AjF4IQyIPPKhdgvJAocz4csZduyBMtyP0ytOSioYL9p1-QZw" alt="T&amp;B 학원 로고" class="w-full h-full object-contain"></span>
+            <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface tracking-tight">T&amp;BEDU LMS</span>
+          </a>
+
+          <nav aria-label="주 메뉴" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="../member-player/MemberPlayer.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">영상 라이브러리</span>
+            </a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">관리자 콘솔</span>
+            </a>
+            <a href="../page-settings/PageSettings.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">페이지 설정</span>
+            </a>
+            <a href="../site-builder/SiteBuilder.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-surface-variant text-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">화면 편집기</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../member-portal/MemberPortal.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-md">회원용 미리보기</span>
+          </a>
+
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">최고 관리자</span>
+          </span>
+
+          <a href="../login-gate/LoginGate.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">로그아웃</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 모바일 전용 보조 네비게이션 -->
+      <nav aria-label="모바일 메뉴" class="flex md:hidden items-center gap-gutter-xs px-gutter-md pb-3 border-t border-outline-variant pt-2 overflow-x-auto">
+        <a href="../member-player/MemberPlayer.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">영상 라이브러리</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">관리자 콘솔</span>
+        </a>
+        <a href="../page-settings/PageSettings.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">페이지 설정</span>
+        </a>
+        <a href="../site-builder/SiteBuilder.html" aria-current="page" class="px-gutter-md py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">화면 편집기</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ==================== 메인 콘텐츠 ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg pt-gutter-lg md:pt-gutter-xl pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- 상단 편집기 툴바 -->
+      <section aria-labelledby="builder-heading" class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md md:p-gutter-lg shadow-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="builder-heading" data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">
+            본 사이트 화면 드래그 앤 드롭 편집기
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            좌측 블록을 가운데 화면으로 끌어다 놓거나 순서를 바꾸고, 우측 도구에서 문구와 색상을 바로 수정하세요.
+          </p>
+        </div>
+
+        <!-- 화면 미리보기 크기 전환 + 실행 취소/게시 -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div role="group" aria-label="미리보기 화면 크기" class="inline-flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant">
+            <button id="preview-desktop-btn" type="button" class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">PC 화면</span>
+            </button>
+            <button id="preview-mobile-btn" type="button" class="px-3 py-1 rounded-full text-on-surface-variant font-label text-label-md hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">모바일</span>
+            </button>
+          </div>
+
+          <button id="reset-canvas-btn" type="button" class="px-gutter-md py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">기본값 복원</span>
+          </button>
+
+          <button id="publish-layout-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">publish</span>
+            <span data-design-text-token="label-lg">화면 변경사항 게시</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 3단 편집 워크스페이스: 좌측 블록 도구함 | 중앙 드래그 캔버스 | 우측 속성 편집기 ==================== -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- 1. 좌측 패널 (3칸): 드래그 가능한 블록 도구함 -->
+        <aside aria-label="블록 도구함" class="lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">블록 도구함</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">드래그 또는 클릭</span>
+          </div>
+
+          <div id="palette-blocks" class="flex flex-col gap-gutter-xs">
+            <div draggable="true" data-block-type="notice" class="palette-item flex items-center justify-between gap-gutter-sm p-3 rounded-DEFAULT border border-outline-variant bg-surface-container-low hover:border-primary cursor-grab transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">campaign</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">공지 배너</span>
+              </div>
+              <button type="button" class="quick-add-btn text-primary font-label text-label-md" aria-label="공지 배너 추가">+ 추가</button>
+            </div>
+
+            <div draggable="true" data-block-type="player" class="palette-item flex items-center justify-between gap-gutter-sm p-3 rounded-DEFAULT border border-outline-variant bg-surface-container-low hover:border-primary cursor-grab transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">smart_display</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">대표 영상 플레이어</span>
+              </div>
+              <button type="button" class="quick-add-btn text-primary font-label text-label-md" aria-label="대표 영상 플레이어 추가">+ 추가</button>
+            </div>
+
+            <div draggable="true" data-block-type="grid" class="palette-item flex items-center justify-between gap-gutter-sm p-3 rounded-DEFAULT border border-outline-variant bg-surface-container-low hover:border-primary cursor-grab transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">grid_view</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">카테고리 영상 그리드</span>
+              </div>
+              <button type="button" class="quick-add-btn text-primary font-label text-label-md" aria-label="카테고리 영상 그리드 추가">+ 추가</button>
+            </div>
+
+            <div draggable="true" data-block-type="episodes" class="palette-item flex items-center justify-between gap-gutter-sm p-3 rounded-DEFAULT border border-outline-variant bg-surface-container-low hover:border-primary cursor-grab transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">format_list_numbered</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">회차별 강의 목차</span>
+              </div>
+              <button type="button" class="quick-add-btn text-primary font-label text-label-md" aria-label="회차별 강의 목차 추가">+ 추가</button>
+            </div>
+
+            <div draggable="true" data-block-type="text" class="palette-item flex items-center justify-between gap-gutter-sm p-3 rounded-DEFAULT border border-outline-variant bg-surface-container-low hover:border-primary cursor-grab transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">article</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">텍스트·안내 문구</span>
+              </div>
+              <button type="button" class="quick-add-btn text-primary font-label text-label-md" aria-label="텍스트 문구 추가">+ 추가</button>
+            </div>
+
+            <div draggable="true" data-block-type="divider" class="palette-item flex items-center justify-between gap-gutter-sm p-3 rounded-DEFAULT border border-outline-variant bg-surface-container-low hover:border-primary cursor-grab transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">horizontal_rule</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">구분선·여백</span>
+              </div>
+              <button type="button" class="quick-add-btn text-primary font-label text-label-md" aria-label="구분선 추가">+ 추가</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 2. 중앙 패널 (6칸): 실시간 드래그 앤 드롭 사이트 캔버스 -->
+        <section aria-label="본 사이트 화면 미리보기 캔버스" class="lg:col-span-6 flex flex-col items-center">
+          <div id="preview-frame" class="w-full bg-surface border border-outline-variant rounded-lg shadow-md overflow-hidden transition-all duration-surface-enter">
+            <!-- 미리보기 내 사이트 미니 헤더 -->
+            <div class="bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-3 flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-flex w-6 h-6 rounded-full overflow-hidden shrink-0"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDQpY7GvJ9vuyqvwvNJwakaDR3B5OQyEFL_flw1y2od7eM9UgjPqhhnoTErV94DMAH4nmIJVEdw_mMNAs_Dh9hdtgHc67lj3m2ubXMnWBZx_p5abFya2H4E3COhw0voJuPi-BEjlAhTcsJq8yo7j9TarjWoV5xIdqRFXLINNdIY4_zjk-ISnUh3PDustpfeSVLs72CAu0AjF4IQyIPPKhdgvJAocz4csZduyBMtyP0ytOSioYL9p1-QZw" alt="T&amp;B 로고" class="w-full h-full object-contain"></span>
+                <span data-design-text-token="label-lg" class="font-display text-label-lg text-on-surface">T&amp;BEDU LMS</span>
+              </div>
+              <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-md">회원 화면 미리보기</span>
+            </div>
+
+            <!-- 드롭 존 & 블록 리스트 -->
+            <div id="builder-canvas" class="p-gutter-md flex flex-col gap-gutter-md min-h-96">
+              <!-- JS로 드래그 앤 드롭 가능한 블록 렌더링 -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 우측 패널 (3칸): 선택 블록 속성 & 스타일 도구 -->
+        <aside aria-label="선택 블록 속성 편집기" class="lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">속성 도구</h2>
+            <span id="selected-block-badge" data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">선택됨</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">블록 제목</span>
+              <input id="prop-title-input" type="text" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">보조 설명 문구</span>
+              <textarea id="prop-desc-input" rows="3" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">배경 테마</span>
+              <select id="prop-theme-select" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="white">화이트 카드</option>
+                <option value="ivory">아이보리 톤</option>
+                <option value="pine">학원 딥 그린 강조</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">카드 열 배치</span>
+              <select id="prop-cols-select" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="1">1열 (세로형)</option>
+                <option value="2">2열 그리드</option>
+                <option value="3">3열 그리드</option>
+              </select>
+            </label>
+          </div>
+        </aside>
+
+      </div>
+
+    </main>
+
+    <!-- ==================== 공통 하단 푸터 ==================== -->
+    <footer class="bg-surface-container-low border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+        <p data-design-text-token="body-md" class="font-body text-body-md">T&amp;BEDU LMS · 승인 회원 전용 비공개 영상 플랫폼</p>
+        <p data-design-text-token="label-md" class="font-label text-label-md tabular-nums">v1.0 · Private Domain Player</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- 편집기 알림 토스트 -->
+  <div id="builder-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-full bg-inverse-surface text-inverse-on-surface font-label text-label-md shadow-lg">
+    화면 변경사항이 게시되었습니다.
+  </div>
+
+  <script>
+    /* ==========================================================================
+       [사용자 커스텀 설정 영역 - 사이트 화면 블록 기본 구성]
+       드래그 앤 드롭 편집기의 초기 블록 구성을 아래 배열에서 수정할 수 있습니다.
+       ========================================================================== */
+    const BLOCK_TEMPLATES = {
+      notice: { type: "notice", label: "공지 배너", title: "12월 신규 강의가 전용 도메인에 업데이트되었습니다.", desc: "승인된 회원만 시청 가능하며 외부 링크 공유는 제한됩니다.", theme: "pine", cols: "1" },
+      player: { type: "player", label: "대표 영상 플레이어", title: "2026 스튜디오 비공개 런칭 시연", desc: "tbeudlms.kr/v/studio-launch-26 · T&B 커스텀 플레이어", theme: "white", cols: "1" },
+      grid: { type: "grid", label: "카테고리 영상 그리드", title: "기초 커리큘럼 추천 영상", desc: "수강생이 가장 많이 시청한 회차별 핵심 영상입니다.", theme: "white", cols: "2" },
+      episodes: { type: "episodes", label: "회차별 강의 목차", title: "1주차 ~ 2주차 커리큘럼 목록", desc: "1회차 오리엔테이션 · 2회차 장비 연동 및 테스트", theme: "ivory", cols: "1" },
+      text: { type: "text", label: "텍스트·안내 문구", title: "수강 전 필독 안내", desc: "영상 재생 중 화질 및 배속은 플레이어 하단 도구에서 조절하세요.", theme: "white", cols: "1" },
+      divider: { type: "divider", label: "구분선·여백", title: "섹션 구분선", desc: "상하 콘텐츠를 시각적으로 분리합니다.", theme: "ivory", cols: "1" }
+    };
+
+    let canvasBlocks = [
+      { id: "blk-1", ...BLOCK_TEMPLATES.notice },
+      { id: "blk-2", ...BLOCK_TEMPLATES.player },
+      { id: "blk-3", ...BLOCK_TEMPLATES.grid }
+    ];
+    let selectedBlockId = "blk-1";
+    let dragPayload = null;
+
+    const canvasEl = document.getElementById("builder-canvas");
+    const propTitleEl = document.getElementById("prop-title-input");
+    const propDescEl = document.getElementById("prop-desc-input");
+    const propThemeEl = document.getElementById("prop-theme-select");
+    const propColsEl = document.getElementById("prop-cols-select");
+    const selectedBadgeEl = document.getElementById("selected-block-badge");
+    const toastEl = document.getElementById("builder-toast");
+
+    const showToast = (msg) => {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      setTimeout(() => toastEl.classList.add("hidden"), 2200);
+    };
+
+    const getThemeClasses = (theme) => {
+      if (theme === "pine") return "bg-primary text-on-primary";
+      if (theme === "ivory") return "bg-surface-container-low text-on-surface";
+      return "bg-surface-container-lowest text-on-surface";
+    };
+
+    const syncInspector = () => {
+      const blk = canvasBlocks.find(b => b.id === selectedBlockId);
+      if (!blk) return;
+      selectedBadgeEl.textContent = blk.label;
+      propTitleEl.value = blk.title;
+      propDescEl.value = blk.desc;
+      propThemeEl.value = blk.theme;
+      propColsEl.value = blk.cols;
+    };
+
+    const renderCanvas = () => {
+      canvasEl.innerHTML = "";
+      canvasBlocks.forEach((blk, idx) => {
+        const isSelected = blk.id === selectedBlockId;
+        const themeCls = getThemeClasses(blk.theme);
+        const card = document.createElement("div");
+        card.draggable = true;
+        card.dataset.blockId = blk.id;
+        card.dataset.idx = String(idx);
+        card.className = `canvas-block rounded-md p-gutter-md border-2 transition-colors duration-state-change cursor-grab ${themeCls} ${isSelected ? "border-secondary shadow-md" : "border-outline-variant"}`;
+
+        let innerPreview = "";
+        if (blk.type === "player") {
+          innerPreview = `<div class="mt-2 aspect-video rounded-DEFAULT bg-inverse-surface text-inverse-on-surface flex items-center justify-center gap-2"><span class="material-symbols-outlined text-headline-md text-inverse-primary">play_circle</span><span class="font-label text-label-md">T&amp;B 전용 플레이어 영역</span></div>`;
+        } else if (blk.type === "grid") {
+          const colsClass = blk.cols === "3" ? "grid-cols-3" : blk.cols === "2" ? "grid-cols-2" : "grid-cols-1";
+          innerPreview = `<div class="mt-2 grid ${colsClass} gap-2"><div class="h-14 rounded-DEFAULT bg-surface-variant flex items-center justify-center font-label text-label-md text-primary">영상 카드 1</div><div class="h-14 rounded-DEFAULT bg-surface-variant flex items-center justify-center font-label text-label-md text-primary">영상 카드 2</div></div>`;
+        } else if (blk.type === "divider") {
+          innerPreview = `<hr class="my-2 border-outline-variant">`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-xs mb-1">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-label-lg opacity-75" aria-hidden="true">drag_indicator</span>
+              <span class="font-label text-label-md opacity-80">${blk.label}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" data-idx="${idx}" data-dir="-1" class="blk-move-btn p-1 rounded hover:bg-surface-container/30" aria-label="블록 위로"><span class="material-symbols-outlined text-label-lg">arrow_upward</span></button>
+              <button type="button" data-idx="${idx}" data-dir="1" class="blk-move-btn p-1 rounded hover:bg-surface-container/30" aria-label="블록 아래로"><span class="material-symbols-outlined text-label-lg">arrow_downward</span></button>
+              <button type="button" data-idx="${idx}" class="blk-del-btn p-1 rounded hover:bg-error/20" aria-label="블록 삭제"><span class="material-symbols-outlined text-label-lg">delete</span></button>
+            </div>
+          </div>
+          <p class="font-title text-title-md">${blk.title}</p>
+          <p class="font-body text-body-md opacity-85">${blk.desc}</p>
+          ${innerPreview}
+        `;
+        canvasEl.appendChild(card);
+      });
+      syncInspector();
+    };
+
+    // 좌측 도구함 드래그 시작 & 빠른 추가
+    document.querySelectorAll(".palette-item").forEach(item => {
+      item.addEventListener("dragstart", () => {
+        dragPayload = { source: "palette", blockType: item.dataset.blockType };
+      });
+      item.querySelector(".quick-add-btn").addEventListener("click", () => {
+        const tpl = BLOCK_TEMPLATES[item.dataset.blockType];
+        const newBlk = { id: "blk-" + Date.now(), ...tpl };
+        canvasBlocks.push(newBlk);
+        selectedBlockId = newBlk.id;
+        renderCanvas();
+        showToast(`'${tpl.label}' 블록을 추가했습니다.`);
+      });
+    });
+
+    // 캔버스 내부 블록 드래그 앤 드롭 & 선택/삭제
+    canvasEl.addEventListener("dragstart", (e) => {
+      const card = e.target.closest(".canvas-block");
+      if (!card) return;
+      dragPayload = { source: "canvas", fromIdx: Number(card.dataset.idx) };
+    });
+
+    canvasEl.addEventListener("dragover", (e) => {
+      e.preventDefault();
+    });
+
+    canvasEl.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (!dragPayload) return;
+      const targetCard = e.target.closest(".canvas-block");
+      const toIdx = targetCard ? Number(targetCard.dataset.idx) : canvasBlocks.length;
+
+      if (dragPayload.source === "palette") {
+        const tpl = BLOCK_TEMPLATES[dragPayload.blockType];
+        const newBlk = { id: "blk-" + Date.now(), ...tpl };
+        canvasBlocks.splice(toIdx, 0, newBlk);
+        selectedBlockId = newBlk.id;
+        showToast(`'${tpl.label}' 블록을 드롭하여 배치했습니다.`);
+      } else if (dragPayload.source === "canvas") {
+        const { fromIdx } = dragPayload;
+        if (fromIdx === toIdx) return;
+        const [moved] = canvasBlocks.splice(fromIdx, 1);
+        canvasBlocks.splice(toIdx, 0, moved);
+        selectedBlockId = moved.id;
+      }
+      dragPayload = null;
+      renderCanvas();
+    });
+
+    canvasEl.addEventListener("click", (e) => {
+      const moveBtn = e.target.closest(".blk-move-btn");
+      const delBtn = e.target.closest(".blk-del-btn");
+      const card = e.target.closest(".canvas-block");
+
+      if (moveBtn) {
+        const idx = Number(moveBtn.dataset.idx);
+        const dir = Number(moveBtn.dataset.dir);
+        const targetIdx = idx + dir;
+        if (targetIdx < 0 || targetIdx >= canvasBlocks.length) return;
+        [canvasBlocks[idx], canvasBlocks[targetIdx]] = [canvasBlocks[targetIdx], canvasBlocks[idx]];
+        renderCanvas();
+      } else if (delBtn) {
+        const idx = Number(delBtn.dataset.idx);
+        canvasBlocks.splice(idx, 1);
+        if (canvasBlocks.length) selectedBlockId = canvasBlocks[0].id;
+        renderCanvas();
+      } else if (card) {
+        selectedBlockId = card.dataset.blockId;
+        renderCanvas();
+      }
+    });
+
+    // 우측 속성 도구 실시간 반영
+    const updateSelected = () => {
+      const blk = canvasBlocks.find(b => b.id === selectedBlockId);
+      if (!blk) return;
+      blk.title = propTitleEl.value;
+      blk.desc = propDescEl.value;
+      blk.theme = propThemeEl.value;
+      blk.cols = propColsEl.value;
+      renderCanvas();
+    };
+    propTitleEl.addEventListener("input", updateSelected);
+    propDescEl.addEventListener("input", updateSelected);
+    propThemeEl.addEventListener("change", updateSelected);
+    propColsEl.addEventListener("change", updateSelected);
+
+    // PC / 모바일 미리보기 폭 전환
+    const previewFrame = document.getElementById("preview-frame");
+    const desktopBtn = document.getElementById("preview-desktop-btn");
+    const mobileBtn = document.getElementById("preview-mobile-btn");
+
+    desktopBtn.addEventListener("click", () => {
+      previewFrame.classList.remove("max-w-sm");
+      desktopBtn.classList.add("bg-primary", "text-on-primary");
+      desktopBtn.classList.remove("text-on-surface-variant");
+      mobileBtn.classList.remove("bg-primary", "text-on-primary");
+      mobileBtn.classList.add("text-on-surface-variant");
+    });
+
+    mobileBtn.addEventListener("click", () => {
+      previewFrame.classList.add("max-w-sm");
+      mobileBtn.classList.add("bg-primary", "text-on-primary");
+      mobileBtn.classList.remove("text-on-surface-variant");
+      desktopBtn.classList.remove("bg-primary", "text-on-primary");
+      desktopBtn.classList.add("text-on-surface-variant");
+    });
+
+    document.getElementById("reset-canvas-btn").addEventListener("click", () => {
+      canvasBlocks = [
+        { id: "blk-1", ...BLOCK_TEMPLATES.notice },
+        { id: "blk-2", ...BLOCK_TEMPLATES.player },
+        { id: "blk-3", ...BLOCK_TEMPLATES.grid }
+      ];
+      selectedBlockId = "blk-1";
+      renderCanvas();
+      showToast("기본 화면 구성으로 복원했습니다.");
+    });
+
+    document.getElementById("publish-layout-btn").addEventListener("click", () => {
+      showToast("편집한 사이트 화면 구성이 게시되었습니다.");
+    });
+
+    renderCanvas();
+  </script>
+
+
+</body></html>

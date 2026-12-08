@@ -1,0 +1,1380 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../../images/tb_logo_circle.png">
+  <title>T&amp;BEDU LMS — 관리자 영상·회원 관리 대시보드</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#133625',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E4B35',
+        'on-primary-container': '#DCECE2',
+        'secondary': '#8A5A19',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4E4CE',
+        'on-secondary-container': '#4A2D05',
+        'tertiary': '#6D3B47',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F6F2',
+        'on-background': '#191C1A',
+        'surface': '#F7F6F2',
+        'surface-dim': '#DCDAD3',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EFEA',
+        'surface-container': '#EAE8E2',
+        'surface-container-high': '#E4E2DC',
+        'surface-container-highest': '#DDDAD3',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DCE5DE',
+        'on-surface-variant': '#3D4640',
+        'outline': '#6B726D',
+        'outline-variant': '#C2C7C1',
+        'inverse-surface': '#1B241F',
+        'inverse-on-surface': '#F1EFEA',
+        'inverse-primary': '#89C9A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    /* ==========================================================================
+       [사용자 커스텀 설정 영역 - 색상 및 기본 스타일 수정]
+       자주 바꾸는 색상이나 여백은 아래 주석을 참고해 값을 직접 수정하세요.
+       전체 테마 색상은 프로젝트 루트의 tailwind.config.js 에서도 일괄 변경할 수 있습니다.
+       ========================================================================== */
+    :root {
+      --tbe-primary-color: #133625;   /* 학원 로고 딥 그린 (관리자 주요 실행 버튼 색상) */
+      --tbe-accent-color: #8A5A19;    /* 학원 웜 브라스 포인트 (승인 대기 알림 배지 색상) */
+      --tbe-surface-bg: #F7F6F2;      /* 대시보드 배경색 (로고 아이보리 톤) */
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ==================== 공통 상단 네비게이션 (App Shell) ==================== -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../admin-dashboard/AdminDashboard.html" aria-label="관리자 홈으로 이동" class="flex items-center gap-gutter-sm hover:opacity-85 transition-opacity duration-state-change">
+            <span class="inline-flex w-9 h-9 rounded-full overflow-hidden border border-outline-variant shrink-0"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDQpY7GvJ9vuyqvwvNJwakaDR3B5OQyEFL_flw1y2od7eM9UgjPqhhnoTErV94DMAH4nmIJVEdw_mMNAs_Dh9hdtgHc67lj3m2ubXMnWBZx_p5abFya2H4E3COhw0voJuPi-BEjlAhTcsJq8yo7j9TarjWoV5xIdqRFXLINNdIY4_zjk-ISnUh3PDustpfeSVLs72CAu0AjF4IQyIPPKhdgvJAocz4csZduyBMtyP0ytOSioYL9p1-QZw" alt="T&amp;B 학원 로고" class="w-full h-full object-contain"></span>
+            <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface tracking-tight">T&amp;BEDU LMS</span>
+          </a>
+
+          <nav aria-label="주 메뉴" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="../member-player/MemberPlayer.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">영상 라이브러리</span>
+            </a>
+            <a href="../admin-dashboard/AdminDashboard.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-surface-variant text-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">관리자 콘솔</span>
+            </a>
+            <a href="../page-settings/PageSettings.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">페이지 설정</span>
+            </a>
+            <a href="../site-builder/SiteBuilder.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">화면 편집기</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../member-portal/MemberPortal.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            <span data-design-text-token="label-md">회원용 미리보기</span>
+          </a>
+
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">최고 관리자</span>
+          </span>
+
+          <a href="../login-gate/LoginGate.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">로그아웃</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 모바일 전용 보조 네비게이션 -->
+      <nav aria-label="모바일 메뉴" class="flex md:hidden items-center gap-gutter-xs px-gutter-md pb-3 border-t border-outline-variant pt-2 overflow-x-auto">
+        <a href="../member-player/MemberPlayer.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">영상 라이브러리</span>
+        </a>
+        <a href="../admin-dashboard/AdminDashboard.html" aria-current="page" class="px-gutter-md py-1.5 rounded-full bg-surface-variant text-primary font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">관리자 콘솔</span>
+        </a>
+        <a href="../page-settings/PageSettings.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">페이지 설정</span>
+        </a>
+        <a href="../site-builder/SiteBuilder.html" class="px-gutter-md py-1.5 rounded-full text-on-surface-variant font-label text-label-md whitespace-nowrap">
+          <span data-design-text-token="label-md">화면 편집기</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- ==================== 메인 콘텐츠 ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg pt-gutter-lg md:pt-gutter-xl pb-24 flex flex-col gap-section">
+
+      <!-- 페이지 헤더 + 핵심 지표 3열 -->
+      <section aria-labelledby="admin-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="admin-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">
+            관리자 영상·회원 콘솔
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+            영상 강의를 사이트에 직접 업로드해 전용 도메인을 게시하고, 회원가입 요청을 승인합니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">게시된 전용 도메인</h2>
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">language</span>
+            </header>
+            <div>
+              <p id="metric-domains" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums">4</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">더미 플레이어 연결 활성</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">승인 완료 회원</h2>
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">verified_user</span>
+            </header>
+            <div>
+              <p id="metric-approved" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums">12</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">전용 도메인 시청 권한 보유</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">가입 승인 대기</h2>
+              <span class="material-symbols-outlined text-secondary" aria-hidden="true">person_add</span>
+            </header>
+            <div>
+              <p id="metric-pending" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-secondary tabular-nums">2</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">관리자 검토가 필요한 신청</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 대시보드 상단: 신규 가입 승인 대기 ==================== -->
+      <section aria-labelledby="pending-dashboard-heading" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">person_add</span>
+            <h2 id="pending-dashboard-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              신규 가입 승인 대기
+            </h2>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+            회원가입으로 접수된 신규 회원을 이곳에서 바로 승인하거나 거절할 수 있습니다.
+          </span>
+        </div>
+
+        <div id="pending-dashboard-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <article class="pending-dash-card flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-DEFAULT border border-outline-variant bg-surface-container-low" data-member-id="seoyeon_p">
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-body text-body-md text-on-surface font-medium">박서연</span>
+                <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">승인 대기</span>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant truncate">seoyeon.park@studio.kr · ID: seoyeon_p</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-dash-approve="seoyeon_p" class="dash-approve-btn px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">가입 승인</button>
+              <button type="button" data-dash-reject="seoyeon_p" class="dash-reject-btn px-3 py-1.5 rounded-full bg-error text-on-error font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">거절</button>
+            </div>
+          </article>
+          <article class="pending-dash-card flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-DEFAULT border border-outline-variant bg-surface-container-low" data-member-id="dohyun_l">
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-body text-body-md text-on-surface font-medium">이도현</span>
+                <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">승인 대기</span>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant truncate">dohyun.lee@partner.kr · ID: dohyun_l</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-dash-approve="dohyun_l" class="dash-approve-btn px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">가입 승인</button>
+              <button type="button" data-dash-reject="dohyun_l" class="dash-reject-btn px-3 py-1.5 rounded-full bg-error text-on-error font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">거절</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 관리자 기능 분리 탭 바 ==================== -->
+      <nav aria-label="관리자 기능 탭" class="flex flex-wrap items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+        <button type="button" role="tab" aria-selected="true" data-admin-tab="upload" class="admin-main-tab px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">영상 업로드</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-admin-tab="categories" class="admin-main-tab px-gutter-lg py-2.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">카테고리 관리</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-admin-tab="domains" class="admin-main-tab px-gutter-lg py-2.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">게시된 전용 도메인 관리</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-admin-tab="members" class="admin-main-tab inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">회원 관리</span>
+          <span id="pending-badge-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">2</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- ==================== 탭 1: 영상 업로드 및 전용 도메인 생성 ==================== -->
+      <div id="admin-panel-upload" class="admin-tab-panel flex flex-col gap-gutter-lg">
+        <section aria-labelledby="publish-heading" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="publish-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              새 영상 강의 업로드 및 전용 도메인 게시
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              영상 강의 파일을 사이트에 직접 업로드하면 전용 도메인 주소를 발급하여 승인된 회원에게 공유할 수 있습니다.
+            </p>
+          </div>
+
+          <form id="publish-video-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">영상 강의 파일 업로드 (MP4, MOV, WebM)</span>
+              <div class="relative flex items-center gap-gutter-sm rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+                <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">upload_file</span>
+                <input id="input-video-file" type="file" accept="video/*" required class="w-full font-body text-body-md text-on-surface file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-primary file:text-on-primary file:font-label file:text-label-md hover:file:bg-primary-container cursor-pointer">
+              </div>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">영상 제목</span>
+              <input id="input-video-title" type="text" required placeholder="예: 12월 파트너십 브리핑" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">생성할 전용 도메인 슬러그 (tbeudlms.kr/v/...)</span>
+              <input id="input-domain-slug" type="text" required placeholder="예: partner-brief-dec" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">배치할 카테고리</span>
+              <select id="input-video-category" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="기초 커리큘럼">기초 커리큘럼</option>
+                <option value="심화 특강">심화 특강</option>
+                <option value="수강 가이드">수강 가이드</option>
+              </select>
+            </label>
+
+            <div class="md:col-span-2 flex items-end justify-end">
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_link</span>
+                <span data-design-text-token="label-lg">도메인 생성 및 게시</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- ==================== 탭 2: 카테고리 관리 (추가/삭제 · 영상/제목 · 접근 권한 설정) ==================== -->
+      <div id="admin-panel-categories" class="admin-tab-panel hidden flex-col gap-gutter-lg">
+        <section aria-labelledby="category-mgmt-heading" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="category-mgmt-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                카테고리 목록 관리
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                카테고리를 추가하거나 삭제하면 업로드 폼·도메인 필터·회원 권한 목록에 즉시 반영됩니다.
+              </p>
+            </div>
+            <a href="../page-settings/PageSettings.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-md">세부 페이지·회차 설정</span>
+            </a>
+          </div>
+
+          <form id="admin-add-category-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+            <input id="admin-new-category-input" type="text" required placeholder="새 카테고리 이름 (예: 실전 워크숍)" aria-label="새 카테고리 이름" class="flex-1 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">카테고리 추가</span>
+            </button>
+          </form>
+
+          <div id="admin-category-list" class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- JS로 카테고리 태그 렌더링 -->
+          </div>
+        </section>
+
+        <!-- 카테고리별 올릴 영상, 제목, 접근 권한 설정 -->
+        <section aria-labelledby="cat-detail-heading" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="cat-detail-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              카테고리별 영상 · 제목 · 접근 권한 설정
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              선택한 카테고리에 올릴 영상과 제목을 지정하고, 해당 카테고리에 접근 가능한 회원을 설정합니다.
+            </p>
+          </div>
+
+          <form id="category-detail-form" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">대상 카테고리 선택</span>
+              <select id="cat-config-select" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="기초 커리큘럼">기초 커리큘럼</option>
+                <option value="심화 특강">심화 특강</option>
+                <option value="수강 가이드">수강 가이드</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">카테고리 대표 영상 제목</span>
+              <input id="cat-config-video-title" type="text" required placeholder="예: 1주차 오리엔테이션 강의" value="2026 스튜디오 비공개 런칭 시연" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="md:col-span-2 flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">카테고리에 올릴 영상 파일 선택</span>
+              <div class="relative flex items-center gap-gutter-sm rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+                <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">video_file</span>
+                <input id="cat-config-video-file" type="file" accept="video/*" class="w-full font-body text-body-md text-on-surface file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-primary file:text-on-primary file:font-label file:text-label-md hover:file:bg-primary-container cursor-pointer">
+              </div>
+            </label>
+
+            <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">해당 카테고리 접근 허용 회원 (복수 선택)</span>
+              <div id="cat-config-members" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-sm">
+                <!-- JS로 회원 체크박스 목록 렌더링 -->
+              </div>
+            </div>
+
+            <div class="md:col-span-2 flex items-center justify-end">
+              <button type="submit" class="inline-flex items-center gap-1.5 px-gutter-xl py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">save</span>
+                <span data-design-text-token="label-lg">카테고리 설정 저장</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- ==================== 탭 3: 게시된 전용 도메인 관리 ==================== -->
+      <div id="admin-panel-domains" class="admin-tab-panel hidden flex-col gap-gutter-md">
+        <section aria-labelledby="domain-table-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <h2 id="domain-table-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              게시된 전용 도메인 관리
+            </h2>
+
+            <!-- 카테고리별 필터 + 검색 -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm">
+              <div id="admin-cat-filters" role="group" aria-label="카테고리별 영상 필터" class="flex flex-wrap items-center gap-gutter-xs">
+                <!-- JS로 필터 칩 렌더링 -->
+              </div>
+
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+                <input id="admin-domain-search" type="search" placeholder="영상 제목·도메인 검색" aria-label="영상 제목 또는 도메인 검색" class="w-full sm:w-52 rounded-full border border-outline-variant bg-surface-container-lowest pl-9 pr-gutter-md py-1.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <div data-component-id="table-domains" data-component-type="table" data-component-variant="standard" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">영상 제목</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">카테고리</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">전용 도메인</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">공개 상태</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant text-right">
+                      <span data-design-text-token="label-md">관리</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="domain-table-body" class="divide-y divide-outline-variant">
+                  <tr data-category="기초 커리큘럼" class="domain-row hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">2026 스튜디오 비공개 런칭 시연</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <select aria-label="카테고리 변경" class="row-cat-select rounded-full border border-outline-variant bg-surface-container-low px-3 py-1 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                        <option value="기초 커리큘럼" selected>기초 커리큘럼</option>
+                        <option value="심화 특강">심화 특강</option>
+                        <option value="수강 가이드">수강 가이드</option>
+                      </select>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">tbeudlms.kr/v/studio-launch-26</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-md">게시 중</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right">
+                      <button type="button" data-copy="tbeudlms.kr/v/studio-launch-26" class="copy-row-btn px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+                        <span data-design-text-token="label-md">도메인 복사</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr data-category="심화 특강" class="domain-row hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">디자인 시스템 컬러·폰트 리뷰</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <select aria-label="카테고리 변경" class="row-cat-select rounded-full border border-outline-variant bg-surface-container-low px-3 py-1 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                        <option value="기초 커리큘럼">기초 커리큘럼</option>
+                        <option value="심화 특강" selected>심화 특강</option>
+                        <option value="수강 가이드">수강 가이드</option>
+                      </select>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">tbeudlms.kr/v/design-workshop-12</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5">
+                      <span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-md">게시 중</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right">
+                      <button type="button" data-copy="tbeudlms.kr/v/design-workshop-12" class="copy-row-btn px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+                        <span data-design-text-token="label-md">도메인 복사</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== 탭 4: 회원 관리 (직접 등록 · ID/PS · 시청 현황 · 접근 권한) ==================== -->
+      <div id="admin-panel-members" class="admin-tab-panel hidden flex-col gap-gutter-lg">
+        <!-- 새 회원 직접 등록 폼 -->
+        <section aria-labelledby="add-member-heading" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="add-member-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              새 회원 직접 등록
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              운영 중에도 관리자가 회원의 이름, 아이디(ID), 비밀번호(PS)를 직접 입력해 즉시 등록할 수 있습니다.
+            </p>
+          </div>
+
+          <form id="add-member-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm items-end">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">이름</span>
+              <input id="new-member-name" type="text" required placeholder="홍길동" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">아이디 (ID)</span>
+              <input id="new-member-id" type="text" required placeholder="hong123" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">비밀번호 (PS)</span>
+              <input id="new-member-ps" type="text" required placeholder="pass1234!" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">이메일</span>
+              <input id="new-member-email" type="email" required placeholder="hong@example.kr" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-md">회원 추가</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- 회원 목록 · ID/PS · 시청 현황 · 접근 권한 테이블 -->
+        <section aria-labelledby="member-table-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="member-table-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              회원 목록 · 시청 현황 · 계정 관리
+            </h2>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <div data-component-id="table-members" data-component-type="table" data-component-variant="standard" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">회원</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">ID / PS</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">영상 시청 현황</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">승인 상태</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                      <span data-design-text-token="label-md">접근 가능 카테고리</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">
+                      <span data-design-text-token="label-md">처리</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="member-table-body" class="divide-y divide-outline-variant">
+                  <tr class="member-row hover:bg-surface-container-low transition-colors duration-state-change" data-member-name="박서연" data-member-id="seoyeon_p" data-member-ps="tb2026!@" data-allowed-categories="기초 커리큘럼">
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">박서연</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">seoyeon.park@studio.kr</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex flex-col gap-0.5">
+                        <span class="font-label text-label-sm text-on-surface">ID: seoyeon_p</span>
+                        <div class="inline-flex items-center gap-1">
+                          <span class="ps-text font-label text-label-sm text-on-surface-variant tabular-nums" data-ps="tb2026!@">PS: ••••••••</span>
+                          <button type="button" class="toggle-ps-btn text-on-surface-variant hover:text-primary" aria-label="비밀번호 보기">
+                            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">visibility</span>
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex flex-col gap-1 min-w-40">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-body text-label-sm text-on-surface truncate">승인 회원 전용 플레이어 이용 안내</span>
+                          <span class="font-label text-label-sm text-primary tabular-nums">40%</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                          <div class="h-full bg-primary rounded-full w-2/5"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 status-cell">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                        <span data-design-text-token="label-md">승인 대기</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 access-cats-cell">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">기초 커리큘럼</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right action-cell">
+                      <div class="inline-flex flex-wrap items-center justify-end gap-gutter-xs">
+                        <button type="button" class="access-edit-btn px-3 py-1.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">권한 설정</button>
+                        <button type="button" class="pw-edit-btn px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">비밀번호 변경</button>
+                        <button type="button" class="approve-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">가입 승인</button>
+                        <button type="button" class="reject-btn px-3.5 py-1.5 rounded-full bg-error text-on-error font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">거절</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="member-row hover:bg-surface-container-low transition-colors duration-state-change" data-member-name="이도현" data-member-id="dohyun_l" data-member-ps="dhpass99!" data-allowed-categories>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">이도현</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">dohyun.lee@partner.kr</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex flex-col gap-0.5">
+                        <span class="font-label text-label-sm text-on-surface">ID: dohyun_l</span>
+                        <div class="inline-flex items-center gap-1">
+                          <span class="ps-text font-label text-label-sm text-on-surface-variant tabular-nums" data-ps="dhpass99!">PS: •••••••••</span>
+                          <button type="button" class="toggle-ps-btn text-on-surface-variant hover:text-primary" aria-label="비밀번호 보기">
+                            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">visibility</span>
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex flex-col gap-1 min-w-40">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-body text-label-sm text-on-surface-variant truncate">미시청</span>
+                          <span class="font-label text-label-sm text-on-surface-variant tabular-nums">0%</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                          <div class="h-full bg-primary rounded-full w-0"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 status-cell">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                        <span data-design-text-token="label-md">승인 대기</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 access-cats-cell">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">미설정</span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right action-cell">
+                      <div class="inline-flex flex-wrap items-center justify-end gap-gutter-xs">
+                        <button type="button" class="access-edit-btn px-3 py-1.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">권한 설정</button>
+                        <button type="button" class="pw-edit-btn px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">비밀번호 변경</button>
+                        <button type="button" class="approve-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">가입 승인</button>
+                        <button type="button" class="reject-btn px-3.5 py-1.5 rounded-full bg-error text-on-error font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">거절</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="member-row hover:bg-surface-container-low transition-colors duration-state-change" data-member-name="김지훈" data-member-id="jihoon_k" data-member-ps="jh2026!!" data-allowed-categories="기초 커리큘럼,수강 가이드">
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">김지훈</span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">jihoon.kim@tbeudlms.kr</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex flex-col gap-0.5">
+                        <span class="font-label text-label-sm text-on-surface">ID: jihoon_k</span>
+                        <div class="inline-flex items-center gap-1">
+                          <span class="ps-text font-label text-label-sm text-on-surface-variant tabular-nums" data-ps="jh2026!!">PS: ••••••••</span>
+                          <button type="button" class="toggle-ps-btn text-on-surface-variant hover:text-primary" aria-label="비밀번호 보기">
+                            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">visibility</span>
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5">
+                      <div class="flex flex-col gap-1 min-w-40">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="font-body text-label-sm text-on-surface truncate">2026 스튜디오 비공개 런칭 시연</span>
+                          <span class="font-label text-label-sm text-primary tabular-nums">85%</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                          <div class="h-full bg-primary rounded-full w-4/5"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 status-cell">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                        <span data-design-text-token="label-md">승인 완료</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-3.5 access-cats-cell">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-variant font-label text-label-sm text-primary">기초 커리큘럼</span>
+                        <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-surface-variant font-label text-label-sm text-primary">수강 가이드</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3.5 text-right action-cell">
+                      <div class="inline-flex flex-wrap items-center justify-end gap-gutter-xs">
+                        <button type="button" class="access-edit-btn px-3 py-1.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">권한 설정</button>
+                        <button type="button" class="pw-edit-btn px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">비밀번호 변경</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- ==================== 공통 하단 푸터 ==================== -->
+    <footer class="bg-surface-container-low border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+        <p data-design-text-token="body-md" class="font-body text-body-md">T&amp;BEDU LMS · 승인 회원 전용 비공개 영상 플랫폼</p>
+        <p data-design-text-token="label-md" class="font-label text-label-md tabular-nums">v1.0 · Private Domain Player</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- 관리자 회원 비밀번호 변경 모달 -->
+  <div id="password-reset-modal" role="dialog" aria-modal="true" aria-labelledby="pw-modal-title" class="hidden fixed inset-0 z-50 bg-inverse-surface/60 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="pw-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">회원 비밀번호 변경</h2>
+        <button id="close-pw-modal" type="button" aria-label="닫기" class="p-1 rounded-full hover:bg-surface-container-low text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="pw-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        선택한 회원의 새 비밀번호를 설정합니다.
+      </p>
+      <form id="pw-reset-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">새 비밀번호</span>
+          <input id="admin-new-password" type="password" required minlength="4" placeholder="새 비밀번호 입력" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-pw-modal" type="button" class="px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container">
+            <span data-design-text-token="label-md">취소</span>
+          </button>
+          <button type="submit" class="px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">
+            <span data-design-text-token="label-md">비밀번호 저장</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 회원별 접근 가능 카테고리(복수 선택) 설정 모달 -->
+  <div id="category-access-modal" role="dialog" aria-modal="true" aria-labelledby="access-modal-title" class="hidden fixed inset-0 z-50 bg-inverse-surface/60 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="access-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">접근 가능 카테고리 설정</h2>
+        <button id="close-access-modal" type="button" aria-label="닫기" class="p-1 rounded-full hover:bg-surface-container-low text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="access-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        이 회원이 MY Class room에서 시청할 수 있는 카테고리를 복수로 선택하세요.
+      </p>
+      <form id="access-categories-form" class="flex flex-col gap-gutter-md">
+        <div id="access-checkbox-list" class="flex flex-col gap-gutter-xs max-h-60 overflow-y-auto">
+          <!-- JS로 체크박스 목록 렌더링 -->
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-access-modal" type="button" class="px-gutter-md py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container">
+            <span data-design-text-token="label-md">취소</span>
+          </button>
+          <button type="submit" class="px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">
+            <span data-design-text-token="label-md">권한 저장</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 관리자 알림 토스트 -->
+  <div id="admin-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-3 rounded-full bg-inverse-surface text-inverse-on-surface font-label text-label-md shadow-lg">
+    처리가 완료되었습니다.
+  </div>
+
+  <script>
+    /* ==========================================================================
+       [실제 서버 연동 설정 영역 - API_CONFIG]
+       실제 운영 서버 주소(baseUrl)를 입력하면 회원·카테고리 저장 및 영상 파일 업로드가
+       서버 API로 즉시 전송됩니다. 비어 있으면("") 베타 테스트 모드로 동작합니다.
+       ========================================================================== */
+    const API_CONFIG = {
+      baseUrl: "", // 예: "https://api.tbedu.kr"
+      endpoints: {
+        state: "/api/lms/state",
+        uploadVideo: "/api/videos/upload"
+      }
+    };
+
+    const DOMAIN_PREFIX = "tbeudlms.kr/v/";
+    const LMS_STORAGE_KEY = "tbedu_lms_state_v1";
+    const DEFAULT_LMS_STATE = {
+      categories: ["기초 커리큘럼", "심화 특강", "수강 가이드"],
+      categoryConfigs: {
+        "기초 커리큘럼": { title: "2026 스튜디오 비공개 런칭 시연" },
+        "심화 특강": { title: "디자인 시스템 컬러·폰트 리뷰" },
+        "수강 가이드": { title: "승인 회원 전용 플레이어 이용 안내" }
+      },
+      members: [
+        { name: "박서연", id: "seoyeon_p", ps: "tb2026!@", email: "seoyeon.park@studio.kr", status: "pending", allowedCategories: ["기초 커리큘럼"], watchTitle: "승인 회원 전용 플레이어 이용 안내", watchProgress: 40 },
+        { name: "이도현", id: "dohyun_l", ps: "dhpass99!", email: "dohyun.lee@partner.kr", status: "pending", allowedCategories: [], watchTitle: "미시청", watchProgress: 0 },
+        { name: "김지훈", id: "jihoon_k", ps: "jh2026!!", email: "jihoon.kim@tbeudlms.kr", status: "approved", allowedCategories: ["기초 커리큘럼", "수강 가이드"], watchTitle: "2026 스튜디오 비공개 런칭 시연", watchProgress: 85 }
+      ]
+    };
+
+    const loadLmsState = () => {
+      try {
+        const raw = localStorage.getItem(LMS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.members)) return parsed;
+        }
+      } catch (e) {}
+      localStorage.setItem(LMS_STORAGE_KEY, JSON.stringify(DEFAULT_LMS_STATE));
+      return JSON.parse(JSON.stringify(DEFAULT_LMS_STATE));
+    };
+
+    const saveLmsState = (state) => {
+      try { localStorage.setItem(LMS_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (API_CONFIG.baseUrl) {
+        fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.state}`, {
+          method: "PUT",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        }).catch(() => {});
+      }
+    };
+
+    let lmsState = loadLmsState();
+    if (API_CONFIG.baseUrl) {
+      fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.state}`, { credentials: "include" })
+        .then(r => r.ok ? r.json() : null)
+        .then(remote => {
+          if (remote && Array.isArray(remote.members)) {
+            lmsState = remote;
+            try { localStorage.setItem(LMS_STORAGE_KEY, JSON.stringify(remote)); } catch (e) {}
+            syncCategoriesUI();
+            renderMembersUI();
+          }
+        }).catch(() => {});
+    }
+
+    const adminToast = document.getElementById("admin-toast");
+    const showToast = (msg) => {
+      adminToast.textContent = msg;
+      adminToast.classList.remove("hidden");
+      setTimeout(() => adminToast.classList.add("hidden"), 2400);
+    };
+
+    // 0. 관리자 메인 기능 탭 전환 (영상 업로드 / 카테고리 관리 / 게시된 전용 도메인 관리 / 회원 관리)
+    const mainTabs = document.querySelectorAll(".admin-main-tab");
+    const mainPanels = {
+      upload: document.getElementById("admin-panel-upload"),
+      categories: document.getElementById("admin-panel-categories"),
+      domains: document.getElementById("admin-panel-domains"),
+      members: document.getElementById("admin-panel-members")
+    };
+
+    mainTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.adminTab;
+        mainTabs.forEach(t => {
+          const active = t.dataset.adminTab === key;
+          t.setAttribute("aria-selected", active ? "true" : "false");
+          t.classList.toggle("bg-primary", active);
+          t.classList.toggle("text-on-primary", active);
+          t.classList.toggle("bg-surface-container-lowest", !active);
+          t.classList.toggle("border", !active);
+          t.classList.toggle("border-outline-variant", !active);
+          t.classList.toggle("text-on-surface-variant", !active);
+        });
+        Object.entries(mainPanels).forEach(([k, panel]) => {
+          panel.classList.toggle("hidden", k !== key);
+          panel.classList.toggle("flex", k === key);
+        });
+        if (key === "categories") syncCategoryConfigPanel();
+        if (key === "members") renderMembersUI();
+      });
+    });
+
+    // 1. 새 영상 강의 파일 업로드 및 전용 도메인 생성 (실서버 FormData 업로드 지원)
+    const publishForm = document.getElementById("publish-video-form");
+    const domainBody = document.getElementById("domain-table-body");
+    const metricDomains = document.getElementById("metric-domains");
+    const videoFileInput = document.getElementById("input-video-file");
+
+    publishForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = videoFileInput.files && videoFileInput.files[0];
+      const title = document.getElementById("input-video-title").value.trim();
+      const slug = document.getElementById("input-domain-slug").value.trim().replace(/\s+/g, "-").toLowerCase();
+      const category = document.getElementById("input-video-category").value;
+      if (!title || !slug) return;
+
+      let fullDomain = DOMAIN_PREFIX + slug;
+      if (API_CONFIG.baseUrl && file) {
+        try {
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("title", title);
+          formData.append("slug", slug);
+          formData.append("category", category);
+          const res = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.uploadVideo}`, {
+            method: "POST",
+            credentials: "include",
+            body: formData
+          });
+          if (!res.ok) throw new Error("Upload failed");
+          const uploaded = await res.json();
+          if (uploaded && uploaded.domain) fullDomain = uploaded.domain;
+        } catch (err) {
+          showToast("서버 영상 업로드에 실패했습니다. 서버 연결을 확인하세요.");
+          return;
+        }
+      }
+      const tr = document.createElement("tr");
+      tr.dataset.category = category;
+      tr.className = "domain-row hover:bg-surface-container-low transition-colors duration-state-change";
+      tr.innerHTML = `
+        <td class="px-gutter-lg py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${title}</span></td>
+        <td class="px-gutter-lg py-3.5">
+          <select aria-label="카테고리 변경" class="row-cat-select rounded-full border border-outline-variant bg-surface-container-low px-3 py-1 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            ${lmsState.categories.map(c => `<option value="${c}" ${c === category ? "selected" : ""}>${c}</option>`).join("")}
+          </select>
+        </td>
+        <td class="px-gutter-lg py-3.5"><span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">${fullDomain}</span></td>
+        <td class="px-gutter-lg py-3.5"><span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-md">게시 중</span></td>
+        <td class="px-gutter-lg py-3.5 text-right">
+          <button type="button" data-copy="${fullDomain}" class="copy-row-btn px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">도메인 복사</button>
+        </td>
+      `;
+      domainBody.prepend(tr);
+      metricDomains.textContent = String(parseInt(metricDomains.textContent, 10) + 1);
+      publishForm.reset();
+      applyDomainFilter();
+      const fileLabel = file ? ` (${file.name})` : "";
+      showToast(`영상${fileLabel} 업로드 완료 · 전용 도메인(${fullDomain})이 게시되었습니다.`);
+    });
+
+    // 2. 카테고리 관리 & 카테고리별 영상·제목·접근 권한 설정
+    let currentAdminCat = "all";
+    const searchInput = document.getElementById("admin-domain-search");
+    const categoryListEl = document.getElementById("admin-category-list");
+    const categorySelectEl = document.getElementById("input-video-category");
+    const filterContainerEl = document.getElementById("admin-cat-filters");
+    const catConfigSelectEl = document.getElementById("cat-config-select");
+    const catConfigTitleEl = document.getElementById("cat-config-video-title");
+    const catConfigMembersEl = document.getElementById("cat-config-members");
+
+    const applyDomainFilter = () => {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      document.querySelectorAll(".domain-row").forEach(row => {
+        const catMatch = currentAdminCat === "all" || row.dataset.category === currentAdminCat;
+        const textMatch = !q || row.textContent.toLowerCase().includes(q);
+        row.classList.toggle("hidden", !(catMatch && textMatch));
+      });
+    };
+
+    const syncCategoryConfigPanel = () => {
+      const selectedCat = catConfigSelectEl.value;
+      const cfg = lmsState.categoryConfigs && lmsState.categoryConfigs[selectedCat];
+      catConfigTitleEl.value = (cfg && cfg.title) || "";
+      catConfigMembersEl.innerHTML = lmsState.members.map(m => {
+        const allowed = Array.isArray(m.allowedCategories) ? m.allowedCategories : [];
+        return `
+          <label class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer">
+            <input type="checkbox" value="${m.id}" ${allowed.includes(selectedCat) ? "checked" : ""} class="rounded border-outline-variant text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface">${m.name} (${m.id})</span>
+          </label>
+        `;
+      }).join("");
+    };
+
+    const syncCategoriesUI = () => {
+      const cats = lmsState.categories;
+      categoryListEl.innerHTML = cats.map(cat => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">
+          <span>${cat}</span>
+          <button type="button" data-del-cat="${cat}" aria-label="${cat} 삭제" class="del-cat-btn text-on-surface-variant hover:text-error leading-none">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+          </button>
+        </span>
+      `).join("");
+
+      const prevSel = categorySelectEl.value;
+      categorySelectEl.innerHTML = cats.map(cat => `<option value="${cat}">${cat}</option>`).join("");
+      if (cats.includes(prevSel)) categorySelectEl.value = prevSel;
+
+      const prevConfig = catConfigSelectEl.value;
+      catConfigSelectEl.innerHTML = cats.map(cat => `<option value="${cat}">${cat}</option>`).join("");
+      if (cats.includes(prevConfig)) catConfigSelectEl.value = prevConfig;
+
+      filterContainerEl.innerHTML = `
+        <button type="button" data-filter="all" class="admin-filter-chip px-3 py-1.5 rounded-full ${currentAdminCat === "all" ? "bg-primary text-on-primary" : "bg-surface-container-lowest border border-outline-variant text-on-surface-variant"} font-label text-label-md transition-colors duration-state-change">전체</button>
+        ${cats.map(cat => `
+          <button type="button" data-filter="${cat}" class="admin-filter-chip px-3 py-1.5 rounded-full ${currentAdminCat === cat ? "bg-primary text-on-primary" : "bg-surface-container-lowest border border-outline-variant text-on-surface-variant"} font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">${cat}</button>
+        `).join("")}
+      `;
+      syncCategoryConfigPanel();
+    };
+
+    catConfigSelectEl.addEventListener("change", syncCategoryConfigPanel);
+
+    document.getElementById("category-detail-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cat = catConfigSelectEl.value;
+      const title = catConfigTitleEl.value.trim();
+      const fileInput = document.getElementById("cat-config-video-file");
+      const file = fileInput.files && fileInput.files[0];
+      lmsState.categoryConfigs[cat] = { title };
+
+      const checkedIds = new Set(Array.from(catConfigMembersEl.querySelectorAll("input[type=checkbox]:checked")).map(cb => cb.value));
+      lmsState.members.forEach(m => {
+        let cats = Array.isArray(m.allowedCategories) ? [...m.allowedCategories] : [];
+        if (checkedIds.has(m.id)) {
+          if (!cats.includes(cat)) cats.push(cat);
+        } else {
+          cats = cats.filter(c => c !== cat);
+        }
+        m.allowedCategories = cats;
+      });
+
+      saveLmsState(lmsState);
+      renderMembersUI();
+      const fileInfo = file ? ` · 영상(${file.name})` : "";
+      showToast(`'${cat}' 설정 저장 완료 (제목: ${title}${fileInfo} · 접근 회원 ${checkedIds.size}명)`);
+      fileInput.value = "";
+    });
+
+    document.getElementById("admin-add-category-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("admin-new-category-input");
+      const val = input.value.trim();
+      if (!val || lmsState.categories.includes(val)) return;
+      lmsState.categories.push(val);
+      lmsState.categoryConfigs[val] = { title: `${val} 대표 강의` };
+      saveLmsState(lmsState);
+      input.value = "";
+      syncCategoriesUI();
+      showToast(`'${val}' 카테고리가 추가되었습니다.`);
+    });
+
+    categoryListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".del-cat-btn");
+      if (!btn || lmsState.categories.length <= 1) return;
+      const target = btn.dataset.delCat;
+      lmsState.categories = lmsState.categories.filter(c => c !== target);
+      if (currentAdminCat === target) currentAdminCat = "all";
+      saveLmsState(lmsState);
+      syncCategoriesUI();
+      applyDomainFilter();
+      showToast(`'${target}' 카테고리가 삭제되었습니다.`);
+    });
+
+    filterContainerEl.addEventListener("click", (e) => {
+      const chip = e.target.closest(".admin-filter-chip");
+      if (!chip) return;
+      currentAdminCat = chip.dataset.filter;
+      syncCategoriesUI();
+      applyDomainFilter();
+    });
+
+    syncCategoriesUI();
+    searchInput.addEventListener("input", applyDomainFilter);
+
+    domainBody.addEventListener("change", (e) => {
+      const sel = e.target.closest(".row-cat-select");
+      if (!sel) return;
+      const row = sel.closest(".domain-row");
+      row.dataset.category = sel.value;
+      applyDomainFilter();
+      showToast(`영상 카테고리를 '${sel.value}'(으)로 변경했습니다.`);
+    });
+
+    // 도메인 복사 이벤트 위임
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".copy-row-btn");
+      if (!btn) return;
+      const url = "https://" + btn.dataset.copy;
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      showToast("전용 도메인 주소가 복사되었습니다.");
+    });
+
+    // 3. 회원 관리: 대시보드 신규 승인 대기 · 직접 등록 · ID/PS · 시청 현황 · 접근 권한
+    const metricApproved = document.getElementById("metric-approved");
+    const metricPending = document.getElementById("metric-pending");
+    const pendingBadgeCount = document.getElementById("pending-badge-count");
+    const pendingDashboardList = document.getElementById("pending-dashboard-list");
+    const memberBody = document.getElementById("member-table-body");
+    const pwModal = document.getElementById("password-reset-modal");
+    const pwModalDesc = document.getElementById("pw-modal-desc");
+    const pwResetForm = document.getElementById("pw-reset-form");
+    const newPwInput = document.getElementById("admin-new-password");
+    const accessModal = document.getElementById("category-access-modal");
+    const accessModalDesc = document.getElementById("access-modal-desc");
+    const accessCheckboxList = document.getElementById("access-checkbox-list");
+    const accessCategoriesForm = document.getElementById("access-categories-form");
+    let targetMemberId = null;
+
+    const getWidthClass = (pct) => {
+      if (pct >= 80) return "w-4/5";
+      if (pct >= 60) return "w-3/5";
+      if (pct >= 40) return "w-2/5";
+      if (pct >= 20) return "w-1/5";
+      return "w-0";
+    };
+
+    const renderMembersUI = () => {
+      lmsState = loadLmsState();
+      const pendingMembers = lmsState.members.filter(m => m.status === "pending");
+      const approvedMembers = lmsState.members.filter(m => m.status === "approved");
+
+      metricPending.textContent = String(pendingMembers.length);
+      pendingBadgeCount.querySelector("span").textContent = String(pendingMembers.length);
+      metricApproved.textContent = String(11 + approvedMembers.length);
+
+      if (pendingMembers.length === 0) {
+        pendingDashboardList.innerHTML = `<p class="md:col-span-2 font-body text-body-md text-on-surface-variant py-gutter-sm">현재 대기 중인 신규 회원가입 요청이 없습니다.</p>`;
+      } else {
+        pendingDashboardList.innerHTML = pendingMembers.map(m => `
+          <article class="pending-dash-card flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md p-gutter-md rounded-DEFAULT border border-outline-variant bg-surface-container-low" data-member-id="${m.id}">
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-body text-body-md text-on-surface font-medium">${m.name}</span>
+                <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">승인 대기</span>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant truncate">${m.email} · ID: ${m.id}</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-dash-approve="${m.id}" class="dash-approve-btn px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">가입 승인</button>
+              <button type="button" data-dash-reject="${m.id}" class="dash-reject-btn px-3 py-1.5 rounded-full bg-error text-on-error font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">거절</button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      memberBody.innerHTML = lmsState.members.map(m => {
+        const masked = "•".repeat(Math.max(6, (m.ps || "").length));
+        const pct = m.watchProgress || 0;
+        const wClass = getWidthClass(pct);
+        const cats = Array.isArray(m.allowedCategories) ? m.allowedCategories : [];
+        const accessHTML = cats.length === 0
+          ? `<span class="font-label text-label-sm text-on-surface-variant">접근 권한 없음</span>`
+          : `<div class="flex flex-wrap items-center gap-1.5">${cats.map(c => `<span class="px-2.5 py-0.5 rounded-full bg-surface-variant font-label text-label-sm text-primary">${c}</span>`).join("")}</div>`;
+
+        let statusHTML = "";
+        let actionHTML = "";
+        if (m.status === "pending") {
+          statusHTML = `<span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span><span>승인 대기</span></span>`;
+          actionHTML = `<div class="inline-flex flex-wrap items-center justify-end gap-gutter-xs"><button type="button" class="access-edit-btn px-3 py-1.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">권한 설정</button><button type="button" class="pw-edit-btn px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">비밀번호 변경</button><button type="button" class="approve-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-state-change">가입 승인</button><button type="button" class="reject-btn px-3.5 py-1.5 rounded-full bg-error text-on-error font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">거절</button></div>`;
+        } else if (m.status === "approved") {
+          statusHTML = `<span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span><span>승인 완료</span></span>`;
+          actionHTML = `<div class="inline-flex flex-wrap items-center justify-end gap-gutter-xs"><button type="button" class="access-edit-btn px-3 py-1.5 rounded-full bg-surface-container-low text-primary border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">권한 설정</button><button type="button" class="pw-edit-btn px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">비밀번호 변경</button></div>`;
+        } else {
+          statusHTML = `<span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span><span>차단됨</span></span>`;
+          actionHTML = `<span class="font-label text-label-md text-on-surface-variant">접근 거절됨</span>`;
+        }
+
+        return `
+          <tr class="member-row hover:bg-surface-container-low transition-colors duration-state-change" data-member-id="${m.id}">
+            <td class="px-gutter-md py-3.5">
+              <div class="flex flex-col">
+                <span class="font-body text-body-md text-on-surface font-medium">${m.name}</span>
+                <span class="font-label text-label-sm text-on-surface-variant">${m.email}</span>
+              </div>
+            </td>
+            <td class="px-gutter-md py-3.5">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface">ID: ${m.id}</span>
+                <div class="inline-flex items-center gap-1">
+                  <span class="ps-text font-label text-label-sm text-on-surface-variant tabular-nums" data-ps="${m.ps}">PS: ${masked}</span>
+                  <button type="button" class="toggle-ps-btn text-on-surface-variant hover:text-primary" aria-label="비밀번호 보기">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+            </td>
+            <td class="px-gutter-md py-3.5">
+              <div class="flex flex-col gap-1 min-w-40">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-body text-label-sm text-on-surface truncate">${m.watchTitle || "미시청"}</span>
+                  <span class="font-label text-label-sm text-primary tabular-nums">${pct}%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full bg-primary rounded-full ${wClass}"></div>
+                </div>
+              </div>
+            </td>
+            <td class="px-gutter-md py-3.5 status-cell">${statusHTML}</td>
+            <td class="px-gutter-md py-3.5 access-cats-cell">${accessHTML}</td>
+            <td class="px-gutter-md py-3.5 text-right action-cell">${actionHTML}</td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    const setMemberStatus = (memberId, nextStatus) => {
+      const m = lmsState.members.find(x => x.id === memberId);
+      if (!m) return;
+      m.status = nextStatus;
+      saveLmsState(lmsState);
+      renderMembersUI();
+      showToast(nextStatus === "approved" ? `${m.name} 회원의 가입을 승인했습니다.` : `${m.name} 회원의 가입을 거절했습니다.`);
+    };
+
+    pendingDashboardList.addEventListener("click", (e) => {
+      const appBtn = e.target.closest(".dash-approve-btn");
+      const rejBtn = e.target.closest(".dash-reject-btn");
+      if (appBtn) setMemberStatus(appBtn.dataset.dashApprove, "approved");
+      if (rejBtn) setMemberStatus(rejBtn.dataset.dashReject, "rejected");
+    });
+
+    // 새 회원 직접 등록
+    document.getElementById("add-member-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("new-member-name").value.trim();
+      const id = document.getElementById("new-member-id").value.trim();
+      const ps = document.getElementById("new-member-ps").value.trim();
+      const email = document.getElementById("new-member-email").value.trim();
+      if (!name || !id || !ps || !email) return;
+
+      lmsState.members.unshift({
+        name,
+        id,
+        ps,
+        email,
+        status: "approved",
+        allowedCategories: lmsState.categories[0] ? [lmsState.categories[0]] : [],
+        watchTitle: "미시청",
+        watchProgress: 0
+      });
+      saveLmsState(lmsState);
+      renderMembersUI();
+      e.target.reset();
+      syncCategoryConfigPanel();
+      showToast(`${name} (${id}) 회원이 직접 등록되었습니다.`);
+    });
+
+    memberBody.addEventListener("click", (e) => {
+      const togglePsBtn = e.target.closest(".toggle-ps-btn");
+      const accessBtn = e.target.closest(".access-edit-btn");
+      const pwBtn = e.target.closest(".pw-edit-btn");
+      const approveBtn = e.target.closest(".approve-btn");
+      const rejectBtn = e.target.closest(".reject-btn");
+      const row = e.target.closest(".member-row");
+      if (!row) return;
+      const memberId = row.dataset.memberId;
+      const member = lmsState.members.find(m => m.id === memberId);
+      if (!member) return;
+
+      if (togglePsBtn) {
+        const psSpan = row.querySelector(".ps-text");
+        const realPs = member.ps || "";
+        const isMasked = psSpan.textContent.includes("•");
+        psSpan.textContent = isMasked ? `PS: ${realPs}` : `PS: ${"•".repeat(Math.max(6, realPs.length))}`;
+        return;
+      }
+
+      if (accessBtn) {
+        targetMemberId = memberId;
+        const currentCats = Array.isArray(member.allowedCategories) ? member.allowedCategories : [];
+        accessModalDesc.textContent = `${member.name} 회원이 MY Class room에서 시청할 수 있는 카테고리를 복수로 선택하세요.`;
+        accessCheckboxList.innerHTML = lmsState.categories.map(cat => `
+          <label class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer">
+            <input type="checkbox" value="${cat}" ${currentCats.includes(cat) ? "checked" : ""} class="rounded border-outline-variant text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface">${cat}</span>
+          </label>
+        `).join("");
+        accessModal.classList.remove("hidden");
+        return;
+      }
+
+      if (pwBtn) {
+        targetMemberId = memberId;
+        pwModalDesc.textContent = `${member.name} 회원의 새 비밀번호를 설정합니다.`;
+        newPwInput.value = "";
+        pwModal.classList.remove("hidden");
+        newPwInput.focus();
+        return;
+      }
+
+      if (approveBtn) setMemberStatus(memberId, "approved");
+      if (rejectBtn) setMemberStatus(memberId, "rejected");
+    });
+
+    const closePwModal = () => pwModal.classList.add("hidden");
+    document.getElementById("close-pw-modal").addEventListener("click", closePwModal);
+    document.getElementById("cancel-pw-modal").addEventListener("click", closePwModal);
+
+    pwResetForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = newPwInput.value.trim();
+      if (!val || !targetMemberId) return;
+      const member = lmsState.members.find(m => m.id === targetMemberId);
+      if (member) {
+        member.ps = val;
+        saveLmsState(lmsState);
+        renderMembersUI();
+        showToast(`${member.name} 회원의 비밀번호가 변경되었습니다.`);
+      }
+      closePwModal();
+    });
+
+    const closeAccessModal = () => accessModal.classList.add("hidden");
+    document.getElementById("close-access-modal").addEventListener("click", closeAccessModal);
+    document.getElementById("cancel-access-modal").addEventListener("click", closeAccessModal);
+
+    accessCategoriesForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!targetMemberId) return;
+      const member = lmsState.members.find(m => m.id === targetMemberId);
+      if (member) {
+        const checked = Array.from(accessCheckboxList.querySelectorAll("input[type=checkbox]:checked")).map(cb => cb.value);
+        member.allowedCategories = checked;
+        saveLmsState(lmsState);
+        renderMembersUI();
+        syncCategoryConfigPanel();
+        showToast(`${member.name} 회원의 접근 가능 카테고리(${checked.length}개)가 저장되었습니다.`);
+      }
+      closeAccessModal();
+    });
+
+    renderMembersUI();
+  </script>
+
+
+</body></html>

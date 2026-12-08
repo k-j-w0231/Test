@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ==================== 웹앱(PWA) 설치 지원 메타 태그 ==================== -->
+  <meta name="theme-color" content="#133625">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="T&amp;BEDU LMS">
+  <link rel="icon" type="image/png" href="../../images/tb_logo_circle.png">
+  <title>T&amp;BEDU LMS — 회원 전용 강의실</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#133625',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E4B35',
+        'on-primary-container': '#DCECE2',
+        'secondary': '#8A5A19',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4E4CE',
+        'on-secondary-container': '#4A2D05',
+        'tertiary': '#6D3B47',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F6F2',
+        'on-background': '#191C1A',
+        'surface': '#F7F6F2',
+        'surface-dim': '#DCDAD3',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EFEA',
+        'surface-container': '#EAE8E2',
+        'surface-container-high': '#E4E2DC',
+        'surface-container-highest': '#DDDAD3',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DCE5DE',
+        'on-surface-variant': '#3D4640',
+        'outline': '#6B726D',
+        'outline-variant': '#C2C7C1',
+        'inverse-surface': '#1B241F',
+        'inverse-on-surface': '#F1EFEA',
+        'inverse-primary': '#89C9A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    /* ==========================================================================
+       [사용자 커스텀 설정 영역 - 회원 전용 강의실 색상 수정]
+       ========================================================================== */
+    :root {
+      --tbe-primary-color: #133625;   /* 학원 로고 딥 그린 */
+      --tbe-accent-color: #8A5A19;    /* 학원 웜 브라스 포인트 */
+      --tbe-surface-bg: #F7F6F2;      /* 배경색 (아이보리 톤) */
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- ==================== 회원 전용 상단 헤더 (관리자 메뉴 없음) ==================== -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../member-portal/MemberPortal.html" aria-label="홈으로 이동" class="flex items-center gap-gutter-sm min-w-0 hover:opacity-85 transition-opacity duration-state-change">
+          <span class="inline-flex w-9 h-9 rounded-full overflow-hidden border border-outline-variant shrink-0"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDQpY7GvJ9vuyqvwvNJwakaDR3B5OQyEFL_flw1y2od7eM9UgjPqhhnoTErV94DMAH4nmIJVEdw_mMNAs_Dh9hdtgHc67lj3m2ubXMnWBZx_p5abFya2H4E3COhw0voJuPi-BEjlAhTcsJq8yo7j9TarjWoV5xIdqRFXLINNdIY4_zjk-ISnUh3PDustpfeSVLs72CAu0AjF4IQyIPPKhdgvJAocz4csZduyBMtyP0ytOSioYL9p1-QZw" alt="T&amp;B 학원 로고" class="w-full h-full object-contain"></span>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg text-on-surface tracking-tight truncate">T&amp;BEDU LMS</span>
+          <span data-design-text-token="label-md" class="hidden sm:inline-flex shrink-0 px-2.5 py-0.5 rounded-full bg-surface-variant text-primary font-label text-label-md">회원 전용</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-variant text-primary font-label text-label-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            <span id="member-name-badge" data-design-text-token="label-md">김지훈 님</span>
+          </span>
+
+          <a href="../login-gate/LoginGate.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">로그아웃</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 메인 콘텐츠 (할당된 강의 페이지 전용) ==================== -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md md:px-gutter-lg pt-gutter-lg md:pt-gutter-xl pb-24 flex flex-col gap-gutter-xl">
+
+      <!-- 상단 환영 헤더 + 할당된 강의 페이지 탭 -->
+      <section aria-labelledby="member-portal-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="member-portal-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">
+            MY Class room
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">
+            강의 제목을 누르면 아래로 전용 플레이어가 펼쳐지며, 제목을 다시 누르면 접혀 들어갑니다.
+          </p>
+        </div>
+
+        <!-- 관리자가 이 회원에게 할당한 카테고리 선택 칩 -->
+        <div id="assigned-pages-tabs" role="tablist" aria-label="할당된 강의 카테고리" class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- JS로 로그인한 회원의 접근 가능 카테고리 렌더링 -->
+        </div>
+      </section>
+
+      <!-- ==================== 아코디언형 회차별 강의 목록 (제목 클릭 -> 하단 플레이어 펼침/접힘) ==================== -->
+      <section aria-label="회차별 강의 목록" id="lecture-accordion-container" class="flex flex-col gap-gutter-lg">
+        <!-- JS로 깔끔한 아코디언 강의 목록 렌더링 -->
+      </section>
+
+    </main>
+
+    <!-- ==================== 공통 하단 푸터 ==================== -->
+    <footer class="bg-surface-container-low border-t border-outline-variant mt-section">
+      <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+        <p data-design-text-token="body-md" class="font-body text-body-md">T&amp;BEDU LMS · 승인 회원 전용 비공개 영상 플랫폼</p>
+        <p data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Member Web App</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="ab1c8eada0a69eba===../../images/thumb_guide_session.jpg|||393d372b2ebd996c===../../images/thumb_studio_launch.jpg|||cdd23d1786279ae7===../../images/thumb_product_demo.jpg|||0c0caa5347b505ef===../../images/thumb_design_workshop.jpg|||ab1c8eada0a69eba===../../images/thumb_guide_session.jpg|||393d372b2ebd996c===../../images/thumb_studio_launch.jpg|||673de872ff8c43fb===../../images/tb_logo_circle.png">
+    /* ==========================================================================
+       [실제 서버 연동 설정 영역 - API_CONFIG]
+       실제 운영 서버 주소(baseUrl)를 입력하면 회원 권한·시청 진도율이 서버 API로 연동됩니다.
+       비어 있으면("") 베타 테스트용 브라우저 임시 저장 모드로 동작합니다.
+       ========================================================================== */
+    const API_CONFIG = {
+      baseUrl: "", // 예: "https://api.tbedu.kr"
+      endpoints: {
+        state: "/api/lms/state",
+        progress: "/api/members/progress"
+      }
+    };
+
+    const LMS_STORAGE_KEY = "tbedu_lms_state_v1";
+    const CURRENT_MEMBER_KEY = "tbedu_lms_current_member_id";
+    const DEFAULT_LMS_STATE = {
+      categories: ["기초 커리큘럼", "심화 특강", "수강 가이드"],
+      categoryConfigs: {
+        "기초 커리큘럼": { title: "2026 스튜디오 비공개 런칭 시연" },
+        "심화 특강": { title: "디자인 시스템 컬러·폰트 리뷰" },
+        "수강 가이드": { title: "승인 회원 전용 플레이어 이용 안내" }
+      },
+      members: [
+        { name: "박서연", id: "seoyeon_p", ps: "tb2026!@", email: "seoyeon.park@studio.kr", status: "pending", allowedCategories: ["기초 커리큘럼"], watchTitle: "승인 회원 전용 플레이어 이용 안내", watchProgress: 40 },
+        { name: "이도현", id: "dohyun_l", ps: "dhpass99!", email: "dohyun.lee@partner.kr", status: "pending", allowedCategories: [], watchTitle: "미시청", watchProgress: 0 },
+        { name: "김지훈", id: "jihoon_k", ps: "jh2026!!", email: "jihoon.kim@tbeudlms.kr", status: "approved", allowedCategories: ["기초 커리큘럼", "수강 가이드"], watchTitle: "2026 스튜디오 비공개 런칭 시연", watchProgress: 85 }
+      ]
+    };
+
+    const loadLmsState = () => {
+      try {
+        const raw = localStorage.getItem(LMS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.members)) return parsed;
+        }
+      } catch (e) {}
+      localStorage.setItem(LMS_STORAGE_KEY, JSON.stringify(DEFAULT_LMS_STATE));
+      return JSON.parse(JSON.stringify(DEFAULT_LMS_STATE));
+    };
+
+    const saveLmsState = (state, progressPayload = null) => {
+      try { localStorage.setItem(LMS_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (API_CONFIG.baseUrl && progressPayload) {
+        fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.progress}`, {
+          method: "PATCH",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(progressPayload)
+        }).catch(() => {});
+      }
+    };
+
+    const CATEGORY_EPISODES = {
+      "기초 커리큘럼": {
+        episodes: [
+          {
+            episodeTitle: "1회차 · 오리엔테이션 및 환경 세팅",
+            lectures: [
+              { id: "lec-1", title: "승인 회원 전용 플레이어 이용 안내", duration: "05:12", domain: "tbeudlms.kr/v/member-guide-01", poster: "https://lh3.googleusercontent.com/aida/ALJJyrBxMwV6tK2oLuDQvlho8EnchLqQwGDkZ7BjlCbdAv7ZuI6NhaNV29vetC_sSpEFCY-wvCN6UPUYw8dMGhmuxLvUHmHM7mX4o1R3Ec39NQpjdCXhfDwq7kGiFHsA4-REWW-fkUN1UDonjH5AdCcBiBWmKSO47wLxXGCTLbkLCFasZdQVfL-yjVnW4fZ5nvA3DWfnirxFKZ4GMgJQtamA4yKfKTRTxcArvxedtTo1U6Ck6hOttMKSwSCZhf1jzG8" },
+              { id: "lec-2", title: "2026 스튜디오 비공개 런칭 시연", duration: "14:28", domain: "tbeudlms.kr/v/studio-launch-26", poster: "https://lh3.googleusercontent.com/aida/ALJJyrCk2xf5c6rKkYxj1uNLHZK4NPx49-6ypTi8qEhP0PpRmx3BwkWr-P26ySqpCbiXh6fnHpgVWAvr3oGkws1hs-4SgSa6OrcJiCd3B28wi2l8k7bgIhkxZGfmUtQUyoZ0BaOHMnUi4Cyoc8Rc90Tt4h7vq0_tMnqLQA6W9Ef8DQ-W8xremWhxBHtHRySaUFfCMVl7j8L0Ve7vz9_E2oDmw2uvNR2a1j_7g-2if79U9LUDnzEBgetub-0xPjRDVvs" }
+            ]
+          },
+          {
+            episodeTitle: "2회차 · 장비 연동 및 테스트",
+            lectures: [
+              { id: "lec-3", title: "하드웨어 컨트롤러 펌웨어 테스트", duration: "09:45", domain: "tbeudlms.kr/v/audio-controller-demo", poster: "https://lh3.googleusercontent.com/aida/ALJJyrCKWLsonetds-KERc76wxTayiengX-P29h9MHhuHb9ztM0MHicQ7IqADcuvt0A-mBhk04Z_36WecEjzukXgQlN5OC-GWWdZrcLDcsDbCGqXtRj8UqY0Xtism5F40IvNc4W-pi8uVXdJFDcHozV3ZCuGSm8_ZoOPimfyjD4mQjo2PCoaAUkDyx6OOr5o276mSPwxWi0a2u3D2PiC37-slKi41V0Q8JJBWsOBgKLT2NKuiZfsSGmtA4hfZbb6U10" }
+            ]
+          }
+        ]
+      },
+      "심화 특강": {
+        episodes: [
+          {
+            episodeTitle: "1회차 · 디자인 아키텍처 심화",
+            lectures: [
+              { id: "lec-adv-1", title: "디자인 시스템 컬러·폰트 리뷰", duration: "22:10", domain: "tbeudlms.kr/v/design-workshop-12", poster: "https://lh3.googleusercontent.com/aida/ALJJyrCWvZDTFAb3pCy6ptOajBiVQ97v_BtQbwTaIGyk2MXWtbSv5Fua061dJsIXUxmKVEYfYo7t4hBoc-yfUHAIJ5wTYSFRng31biZ-eS_AEOB9dgP6oIw2irWaNFOvnXPWn3TgSObPuDw0Zlr74VtQ8Vgxisc9vax1WOudGtBTy2Wjya3oeC2a60jPfnQifVcZEZDlKobIJ-X0X6uKXEIYeRGSS4uLS2u2s-3pQkXTGBStfjnUGqiBZI6--ZMtT19nKqU" }
+            ]
+          }
+        ]
+      },
+      "수강 가이드": {
+        episodes: [
+          {
+            episodeTitle: "1회차 · 수강 안내",
+            lectures: [
+              { id: "lec-guide-1", title: "승인 회원 전용 플레이어 이용 안내", duration: "05:12", domain: "tbeudlms.kr/v/member-guide-01", poster: "https://lh3.googleusercontent.com/aida/ALJJyrBxMwV6tK2oLuDQvlho8EnchLqQwGDkZ7BjlCbdAv7ZuI6NhaNV29vetC_sSpEFCY-wvCN6UPUYw8dMGhmuxLvUHmHM7mX4o1R3Ec39NQpjdCXhfDwq7kGiFHsA4-REWW-fkUN1UDonjH5AdCcBiBWmKSO47wLxXGCTLbkLCFasZdQVfL-yjVnW4fZ5nvA3DWfnirxFKZ4GMgJQtamA4yKfKTRTxcArvxedtTo1U6Ck6hOttMKSwSCZhf1jzG8" }
+            ]
+          }
+        ]
+      }
+    };
+
+    const lmsState = loadLmsState();
+    const currentMemberId = (() => {
+      try { return localStorage.getItem(CURRENT_MEMBER_KEY) || "jihoon_k"; } catch (e) { return "jihoon_k"; }
+    })();
+    const currentMember = lmsState.members.find(m => m.id === currentMemberId) || lmsState.members.find(m => m.status === "approved") || lmsState.members[0];
+
+    const nameBadgeEl = document.getElementById("member-name-badge");
+    if (nameBadgeEl && currentMember) {
+      nameBadgeEl.textContent = `${currentMember.name} 님`;
+    }
+
+    const allowedCategories = currentMember && Array.isArray(currentMember.allowedCategories) ? currentMember.allowedCategories : [];
+    const tabsEl = document.getElementById("assigned-pages-tabs");
+    const containerEl = document.getElementById("lecture-accordion-container");
+
+    const getCategoryPage = (catName) => {
+      const cfg = lmsState.categoryConfigs && lmsState.categoryConfigs[catName];
+      if (CATEGORY_EPISODES[catName]) {
+        const cloned = JSON.parse(JSON.stringify(CATEGORY_EPISODES[catName]));
+        if (cfg && cfg.title && cloned.episodes[0]?.lectures[0]) {
+          cloned.episodes[0].lectures[0].title = cfg.title;
+        }
+        return cloned;
+      }
+      return {
+        episodes: [
+          {
+            episodeTitle: `1회차 · ${catName}`,
+            lectures: [
+              {
+                id: `lec-${catName}`,
+                title: (cfg && cfg.title) ? cfg.title : `${catName} 대표 강의`,
+                duration: "12:00",
+                domain: "tbeudlms.kr/v/custom-lecture",
+                poster: "https://lh3.googleusercontent.com/aida/ALJJyrCk2xf5c6rKkYxj1uNLHZK4NPx49-6ypTi8qEhP0PpRmx3BwkWr-P26ySqpCbiXh6fnHpgVWAvr3oGkws1hs-4SgSa6OrcJiCd3B28wi2l8k7bgIhkxZGfmUtQUyoZ0BaOHMnUi4Cyoc8Rc90Tt4h7vq0_tMnqLQA6W9Ef8DQ-W8xremWhxBHtHRySaUFfCMVl7j8L0Ve7vz9_E2oDmw2uvNR2a1j_7g-2if79U9LUDnzEBgetub-0xPjRDVvs"
+              }
+            ]
+          }
+        ]
+      };
+    };
+
+    let activeCategory = allowedCategories[0] || null;
+    let expandedLectureId = activeCategory ? (getCategoryPage(activeCategory).episodes[0]?.lectures[0]?.id || null) : null;
+    let isPlaying = false;
+
+    const updateMemberWatchProgress = (title, percent) => {
+      if (!currentMember) return;
+      const latest = loadLmsState();
+      const target = latest.members.find(m => m.id === currentMember.id);
+      if (!target) return;
+      target.watchTitle = title;
+      target.watchProgress = Math.max(0, Math.min(100, Math.round(percent)));
+      currentMember.watchTitle = target.watchTitle;
+      currentMember.watchProgress = target.watchProgress;
+      saveLmsState(latest, {
+        memberId: currentMember.id,
+        watchTitle: target.watchTitle,
+        watchProgress: target.watchProgress
+      });
+    };
+
+    const renderCategoryTabs = () => {
+      if (allowedCategories.length === 0) {
+        tabsEl.innerHTML = "";
+        return;
+      }
+      tabsEl.innerHTML = allowedCategories.map(cat => {
+        const active = cat === activeCategory;
+        return `
+          <button type="button" role="tab" aria-selected="${active}" data-cat="${cat}" class="page-tab px-gutter-md py-2 rounded-full ${active ? "bg-primary text-on-primary" : "bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low"} font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">${cat}</span>
+          </button>
+        `;
+      }).join("");
+    };
+
+    const buildInlinePlayerHTML = (lec) => {
+      const savedVal = (currentMember && currentMember.watchTitle === lec.title) ? (currentMember.watchProgress || 0) : 18;
+      return `
+      <div class="mt-gutter-sm border-t border-outline-variant pt-gutter-md">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden shadow-sm">
+          <div class="relative aspect-video w-full bg-inverse-surface overflow-hidden">
+            <img src="${lec.poster}" alt="${lec.title}" class="w-full h-full object-cover">
+            <div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-inverse-surface/90 text-inverse-on-surface">
+              <span class="inline-flex w-4 h-4 rounded-full overflow-hidden shrink-0"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDQpY7GvJ9vuyqvwvNJwakaDR3B5OQyEFL_flw1y2od7eM9UgjPqhhnoTErV94DMAH4nmIJVEdw_mMNAs_Dh9hdtgHc67lj3m2ubXMnWBZx_p5abFya2H4E3COhw0voJuPi-BEjlAhTcsJq8yo7j9TarjWoV5xIdqRFXLINNdIY4_zjk-ISnUh3PDustpfeSVLs72CAu0AjF4IQyIPPKhdgvJAocz4csZduyBMtyP0ytOSioYL9p1-QZw" alt="" class="w-full h-full object-contain"></span>
+              <span class="font-label text-label-md">T&amp;B 전용 플레이어</span>
+            </div>
+            <div class="inline-overlay absolute inset-0 bg-inverse-surface/70 flex flex-col items-center justify-center gap-gutter-sm p-gutter-md text-center">
+              <button type="button" data-lec-title="${lec.title}" class="inline-play-btn inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change shadow-md">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+                <span>영상 재생하기</span>
+              </button>
+              <span class="font-label text-label-sm text-inverse-on-surface/90">${lec.domain}</span>
+            </div>
+          </div>
+
+          <!-- T&B 딥 그린 & 아이보리 컨트롤 독 -->
+          <div class="bg-inverse-surface text-inverse-on-surface px-gutter-md py-2.5 flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm tabular-nums inline-progress-label">${savedVal}%</span>
+              <input type="range" min="0" max="100" value="${savedVal}" data-lec-title="${lec.title}" aria-label="재생 위치" class="inline-progress-slider w-full h-1.5 rounded-full bg-surface-variant/30 accent-inverse-primary cursor-pointer">
+              <span class="font-label text-label-sm tabular-nums">${lec.duration}</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="flex items-center gap-1">
+                <button type="button" data-lec-title="${lec.title}" aria-label="재생" class="inline-ctrl-play w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">play_arrow</span>
+                </button>
+                <button type="button" aria-label="10초 뒤로" class="w-8 h-8 rounded-full hover:bg-primary-container/60 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">replay_10</span>
+                </button>
+                <button type="button" aria-label="10초 앞으로" class="w-8 h-8 rounded-full hover:bg-primary-container/60 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">forward_10</span>
+                </button>
+                <button type="button" aria-label="음량" class="w-8 h-8 rounded-full hover:bg-primary-container/60 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">volume_up</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded-full border border-outline-variant/40 font-label text-label-md">1.0x</span>
+                <span class="px-2 py-0.5 rounded-full border border-outline-variant/40 font-label text-label-md">1080p</span>
+                <button type="button" aria-label="전체화면" class="w-8 h-8 rounded-full hover:bg-primary-container/60 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">fullscreen</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    };
+
+    const renderAccordion = () => {
+      if (!activeCategory) {
+        containerEl.innerHTML = `
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">lock</span>
+            <p class="font-title text-title-md text-on-surface">할당된 강의 카테고리가 없습니다</p>
+            <p class="font-body text-body-md text-on-surface-variant">관리자 콘솔의 회원 관리에서 접근 가능 카테고리를 설정하면 이곳에 표시됩니다.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const page = getCategoryPage(activeCategory);
+      containerEl.innerHTML = "";
+
+      page.episodes.forEach(ep => {
+        const epSection = document.createElement("div");
+        epSection.className = "bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md md:p-gutter-lg shadow-sm flex flex-col gap-gutter-sm";
+
+        const header = document.createElement("h2");
+        header.className = "font-headline text-title-lg text-on-surface pb-gutter-xs border-b border-outline-variant";
+        header.textContent = ep.episodeTitle;
+        epSection.appendChild(header);
+
+        ep.lectures.forEach((lec, idx) => {
+          const isExpanded = lec.id === expandedLectureId;
+          const item = document.createElement("div");
+          item.className = "rounded-DEFAULT border border-outline-variant bg-surface-container-low p-gutter-md transition-colors duration-state-change";
+
+          item.innerHTML = `
+            <button
+              type="button"
+              aria-expanded="${isExpanded}"
+              data-lec-id="${lec.id}"
+              class="lec-toggle-btn w-full flex items-center justify-between gap-gutter-md text-left"
+            >
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-7 h-7 rounded-full ${isExpanded ? "bg-primary text-on-primary" : "bg-surface-variant text-primary"} font-label text-label-md flex items-center justify-center shrink-0 tabular-nums">${idx + 1}</span>
+                <span class="font-title text-title-md text-on-surface">${lec.title}</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm shrink-0 text-on-surface-variant">
+                <span class="font-label text-label-sm tabular-nums">${lec.duration}</span>
+                <span class="material-symbols-outlined text-title-lg transition-transform duration-state-change" aria-hidden="true">${isExpanded ? "expand_less" : "expand_more"}</span>
+              </div>
+            </button>
+            ${isExpanded ? buildInlinePlayerHTML(lec) : ""}
+          `;
+          epSection.appendChild(item);
+        });
+
+        containerEl.appendChild(epSection);
+      });
+    };
+
+    // 강의 제목 클릭 -> 하단 플레이어 펼침 / 다시 클릭 시 접힘 + 재생 시 시청 진도율 저장
+    containerEl.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest(".lec-toggle-btn");
+      if (toggleBtn) {
+        const clickedId = toggleBtn.dataset.lecId;
+        expandedLectureId = expandedLectureId === clickedId ? null : clickedId;
+        isPlaying = false;
+        renderAccordion();
+        return;
+      }
+
+      const inlinePlay = e.target.closest(".inline-play-btn") || e.target.closest(".inline-ctrl-play");
+      if (inlinePlay) {
+        isPlaying = !isPlaying;
+        const overlay = containerEl.querySelector(".inline-overlay");
+        const ctrlIcon = containerEl.querySelector(".inline-ctrl-play span");
+        if (overlay) overlay.classList.toggle("hidden", isPlaying);
+        if (ctrlIcon) ctrlIcon.textContent = isPlaying ? "pause" : "play_arrow";
+        if (isPlaying) {
+          const lecTitle = inlinePlay.dataset.lecTitle || "";
+          const slider = containerEl.querySelector(".inline-progress-slider");
+          const currentVal = slider ? parseInt(slider.value, 10) : 25;
+          updateMemberWatchProgress(lecTitle, Math.max(currentVal, 25));
+        }
+      }
+    });
+
+    containerEl.addEventListener("input", (e) => {
+      const slider = e.target.closest(".inline-progress-slider");
+      if (!slider) return;
+      const val = parseInt(slider.value, 10);
+      const label = containerEl.querySelector(".inline-progress-label");
+      if (label) label.textContent = `${val}%`;
+      updateMemberWatchProgress(slider.dataset.lecTitle || "", val);
+    });
+
+    // 할당된 카테고리 탭 전환
+    tabsEl.addEventListener("click", (e) => {
+      const tab = e.target.closest(".page-tab");
+      if (!tab) return;
+      activeCategory = tab.dataset.cat;
+      expandedLectureId = getCategoryPage(activeCategory).episodes[0]?.lectures[0]?.id || null;
+      isPlaying = false;
+      renderCategoryTabs();
+      renderAccordion();
+    });
+
+    renderCategoryTabs();
+    renderAccordion();
+  </script>
+
+
+</body></html>

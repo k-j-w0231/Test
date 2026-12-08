@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#133625">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="T&amp;BEDU LMS">
+  <link rel="icon" type="image/png" href="../../images/tb_logo_circle.png">
+  <title>T&amp;BEDU LMS — 승인 전용 로그인 및 가입</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#133625',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E4B35',
+        'on-primary-container': '#DCECE2',
+        'secondary': '#8A5A19',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F4E4CE',
+        'on-secondary-container': '#4A2D05',
+        'tertiary': '#6D3B47',
+        'on-tertiary': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F6F2',
+        'on-background': '#191C1A',
+        'surface': '#F7F6F2',
+        'surface-dim': '#DCDAD3',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EFEA',
+        'surface-container': '#EAE8E2',
+        'surface-container-high': '#E4E2DC',
+        'surface-container-highest': '#DDDAD3',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DCE5DE',
+        'on-surface-variant': '#3D4640',
+        'outline': '#6B726D',
+        'outline-variant': '#C2C7C1',
+        'inverse-surface': '#1B241F',
+        'inverse-on-surface': '#F1EFEA',
+        'inverse-primary': '#89C9A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    /* ==========================================================================
+       [사용자 커스텀 설정 영역 - 색상 및 기본 스타일 수정]
+       로그인/가입 화면의 강조 색상과 배경색을 직접 변경할 수 있습니다.
+       ========================================================================== */
+    :root {
+      --tbe-primary-color: #133625;   /* 학원 로고 딥 그린 (로그인/가입 신청 버튼 색상) */
+      --tbe-surface-bg: #F7F6F2;      /* 배경색 (로고 아이보리 톤) */
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col justify-center items-center px-gutter-md py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <main class="w-full max-w-md flex flex-col gap-gutter-lg">
+
+      <!-- 브랜드 헤더 -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <a href="../login-gate/LoginGate.html" aria-label="홈으로 이동" class="flex flex-col items-center gap-gutter-sm hover:opacity-85 transition-opacity duration-state-change">
+          <span class="inline-flex w-16 h-16 rounded-full overflow-hidden border border-outline-variant shadow-sm shrink-0"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDQpY7GvJ9vuyqvwvNJwakaDR3B5OQyEFL_flw1y2od7eM9UgjPqhhnoTErV94DMAH4nmIJVEdw_mMNAs_Dh9hdtgHc67lj3m2ubXMnWBZx_p5abFya2H4E3COhw0voJuPi-BEjlAhTcsJq8yo7j9TarjWoV5xIdqRFXLINNdIY4_zjk-ISnUh3PDustpfeSVLs72CAu0AjF4IQyIPPKhdgvJAocz4csZduyBMtyP0ytOSioYL9p1-QZw" alt="T&amp;B 학원 로고" class="w-full h-full object-contain"></span>
+          <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface tracking-tight">
+            T&amp;BEDU LMS
+          </h1>
+        </a>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          관리자의 가입 승인을 받은 회원만 전용 도메인 영상을 시청할 수 있습니다.
+        </p>
+        <button id="pwa-install-btn" type="button" class="mt-1 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change shadow-sm">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">install_mobile</span>
+          <span data-design-text-token="label-md">웹앱 설치</span>
+        </button>
+      </div>
+
+      <!-- 인증 카드 -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl shadow-md flex flex-col gap-gutter-lg">
+
+        <!-- 탭 전환: 로그인 / 가입 신청 -->
+        <div role="tablist" aria-label="인증 방식 선택" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-surface-container-low">
+          <button id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login" type="button" class="py-2 rounded-full bg-surface-container-lowest text-on-surface font-label text-label-lg shadow-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">로그인</span>
+          </button>
+          <button id="tab-signup" role="tab" aria-selected="false" aria-controls="panel-signup" type="button" class="py-2 rounded-full text-on-surface-variant font-label text-label-lg hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">회원가입</span>
+          </button>
+        </div>
+
+        <!-- 1. 로그인 패널 -->
+        <form id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">아이디 또는 이메일</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">person</span>
+              <input id="login-id" type="text" required autocomplete="username" placeholder="아이디 또는 member@tbeudlms.kr" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">비밀번호</span>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="비밀번호를 입력하세요" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest pl-gutter-md pr-10 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              <button id="toggle-pw-btn" type="button" aria-label="비밀번호 표시 전환" class="absolute right-2.5 text-on-surface-variant hover:text-on-surface p-1">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <p id="login-error-msg" role="alert" class="hidden font-label text-label-md text-error">
+            아이디 또는 비밀번호를 확인해 주세요.
+          </p>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">승인 계정으로 로그인</span>
+          </button>
+        </form>
+
+        <!-- 2. 회원가입 패널 (관리자 승인 대기 흐름) -->
+        <form id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" class="hidden flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">이름</span>
+            <input id="signup-name" type="text" required placeholder="실명을 입력하세요" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">이메일</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">mail</span>
+              <input id="signup-email" type="email" required placeholder="you@example.kr" inputmode="email" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">비밀번호</span>
+            <input id="signup-password" type="password" required autocomplete="new-password" placeholder="사용할 비밀번호를 입력하세요" class="w-full rounded-DEFAULT border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">회원가입 완료하기</span>
+          </button>
+        </form>
+
+        <!-- 3. 회원가입 완료 (승인 대기 안내 상태) -->
+        <div id="signup-pending-state" class="hidden flex-col items-center text-center gap-gutter-md py-gutter-md">
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md">관리자 승인 대기 중</span>
+          </span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">회원가입이 접수되었습니다</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            관리자가 가입을 승인하면 MY Class room에 로그인하여 전용 도메인 강의를 시청할 수 있습니다.
+          </p>
+          <button id="back-to-login-btn" type="button" class="px-gutter-lg py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">로그인 화면으로 돌아가기</span>
+          </button>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    /* ==========================================================================
+       [사용자 커스텀 설정 영역 - 관리자 계정 및 로그인 동작]
+       관리자 아이디(id)와 비밀번호(pw)를 아래에서 직접 변경할 수 있습니다.
+       ========================================================================== */
+    const ADMIN_CREDENTIALS = {
+      id: "topbenedu",
+      pw: "xkqqps11!"
+    };
+
+    /* ==========================================================================
+       [실제 서버 연동 설정 영역 - API_CONFIG]
+       실제 운영 서버 주소(baseUrl)를 입력하면 localStorage 대신 서버 API로 동작합니다.
+       비어 있으면("") 베타 테스트용 브라우저 임시 저장 모드로 동작합니다.
+       ========================================================================== */
+    const API_CONFIG = {
+      baseUrl: "", // 예: "https://api.tbedu.kr"
+      endpoints: {
+        login: "/api/auth/login",
+        signup: "/api/auth/signup",
+        state: "/api/lms/state"
+      }
+    };
+
+    const LMS_STORAGE_KEY = "tbedu_lms_state_v1";
+    const CURRENT_MEMBER_KEY = "tbedu_lms_current_member_id";
+    const DEFAULT_LMS_STATE = {
+      categories: ["기초 커리큘럼", "심화 특강", "수강 가이드"],
+      categoryConfigs: {
+        "기초 커리큘럼": { title: "2026 스튜디오 비공개 런칭 시연" },
+        "심화 특강": { title: "디자인 시스템 컬러·폰트 리뷰" },
+        "수강 가이드": { title: "승인 회원 전용 플레이어 이용 안내" }
+      },
+      members: [
+        { name: "박서연", id: "seoyeon_p", ps: "tb2026!@", email: "seoyeon.park@studio.kr", status: "pending", allowedCategories: ["기초 커리큘럼"], watchTitle: "승인 회원 전용 플레이어 이용 안내", watchProgress: 40 },
+        { name: "이도현", id: "dohyun_l", ps: "dhpass99!", email: "dohyun.lee@partner.kr", status: "pending", allowedCategories: [], watchTitle: "미시청", watchProgress: 0 },
+        { name: "김지훈", id: "jihoon_k", ps: "jh2026!!", email: "jihoon.kim@tbeudlms.kr", status: "approved", allowedCategories: ["기초 커리큘럼", "수강 가이드"], watchTitle: "2026 스튜디오 비공개 런칭 시연", watchProgress: 85 }
+      ]
+    };
+
+    const loadLmsState = () => {
+      try {
+        const raw = localStorage.getItem(LMS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.members)) return parsed;
+        }
+      } catch (e) {}
+      localStorage.setItem(LMS_STORAGE_KEY, JSON.stringify(DEFAULT_LMS_STATE));
+      return JSON.parse(JSON.stringify(DEFAULT_LMS_STATE));
+    };
+
+    const saveLmsState = (state) => {
+      try { localStorage.setItem(LMS_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    };
+
+    const apiRequest = async (path, options = {}) => {
+      if (!API_CONFIG.baseUrl) return null;
+      const res = await fetch(`${API_CONFIG.baseUrl}${path}`, {
+        credentials: "include",
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options
+      });
+      if (!res.ok) throw new Error(`API ${res.status}`);
+      return res.json();
+    };
+
+    const tabLogin = document.getElementById("tab-login");
+    const tabSignup = document.getElementById("tab-signup");
+    const panelLogin = document.getElementById("panel-login");
+    const panelSignup = document.getElementById("panel-signup");
+    const pendingState = document.getElementById("signup-pending-state");
+    const loginIdInput = document.getElementById("login-id");
+    const loginErrorMsg = document.getElementById("login-error-msg");
+
+    const activateTab = (isLogin) => {
+      pendingState.classList.add("hidden");
+      pendingState.classList.remove("flex");
+      loginErrorMsg.classList.add("hidden");
+
+      if (isLogin) {
+        tabLogin.setAttribute("aria-selected", "true");
+        tabSignup.setAttribute("aria-selected", "false");
+        tabLogin.classList.add("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+        tabLogin.classList.remove("text-on-surface-variant");
+        tabSignup.classList.remove("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+        tabSignup.classList.add("text-on-surface-variant");
+        panelLogin.classList.remove("hidden");
+        panelLogin.classList.add("flex");
+        panelSignup.classList.add("hidden");
+        panelSignup.classList.remove("flex");
+      } else {
+        tabSignup.setAttribute("aria-selected", "true");
+        tabLogin.setAttribute("aria-selected", "false");
+        tabSignup.classList.add("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+        tabSignup.classList.remove("text-on-surface-variant");
+        tabLogin.classList.remove("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+        tabLogin.classList.add("text-on-surface-variant");
+        panelSignup.classList.remove("hidden");
+        panelSignup.classList.add("flex");
+        panelLogin.classList.add("hidden");
+        panelLogin.classList.remove("flex");
+      }
+    };
+
+    tabLogin.addEventListener("click", () => activateTab(true));
+    tabSignup.addEventListener("click", () => activateTab(false));
+
+    // 비밀번호 표시 전환
+    const pwInput = document.getElementById("login-password");
+    document.getElementById("toggle-pw-btn").addEventListener("click", () => {
+      pwInput.type = pwInput.type === "password" ? "text" : "password";
+    });
+
+    // 로그인 제출 시 서버 API 연동 또는 베타 로컬 검증 분기
+    panelLogin.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginErrorMsg.classList.add("hidden");
+      const enteredId = loginIdInput.value.trim();
+      const enteredPw = pwInput.value;
+
+      if (API_CONFIG.baseUrl) {
+        try {
+          const data = await apiRequest(API_CONFIG.endpoints.login, {
+            method: "POST",
+            body: JSON.stringify({ id: enteredId, password: enteredPw })
+          });
+          if (data && data.role === "admin") {
+            window.location.href = "../admin-dashboard/AdminDashboard.html";
+          } else if (data && data.memberId) {
+            try { localStorage.setItem(CURRENT_MEMBER_KEY, data.memberId); } catch (err) {}
+            window.location.href = "../member-portal/MemberPortal.html";
+          } else {
+            loginErrorMsg.textContent = (data && data.message) || "아이디 또는 비밀번호를 확인해 주세요.";
+            loginErrorMsg.classList.remove("hidden");
+          }
+          return;
+        } catch (err) {
+          loginErrorMsg.textContent = "서버 인증에 실패했습니다. 아이디·비밀번호 또는 서버 상태를 확인해 주세요.";
+          loginErrorMsg.classList.remove("hidden");
+          return;
+        }
+      }
+
+      if (enteredId === ADMIN_CREDENTIALS.id) {
+        if (enteredPw === ADMIN_CREDENTIALS.pw) {
+          window.location.href = "../admin-dashboard/AdminDashboard.html";
+        } else {
+          loginErrorMsg.textContent = "관리자 비밀번호가 올바르지 않습니다.";
+          loginErrorMsg.classList.remove("hidden");
+        }
+        return;
+      }
+
+      const state = loadLmsState();
+      const matched = state.members.find(m => m.id === enteredId || m.email === enteredId);
+      if (matched) {
+        if (matched.status === "pending") {
+          loginErrorMsg.textContent = "관리자 승인 대기 중인 계정입니다. 승인 후 로그인할 수 있습니다.";
+          loginErrorMsg.classList.remove("hidden");
+          return;
+        }
+        if (matched.status === "rejected") {
+          loginErrorMsg.textContent = "접근이 제한된 계정입니다. 관리자에게 문의하세요.";
+          loginErrorMsg.classList.remove("hidden");
+          return;
+        }
+        if (matched.ps !== enteredPw) {
+          loginErrorMsg.textContent = "아이디 또는 비밀번호를 확인해 주세요.";
+          loginErrorMsg.classList.remove("hidden");
+          return;
+        }
+        try { localStorage.setItem(CURRENT_MEMBER_KEY, matched.id); } catch (err) {}
+      } else {
+        const fallback = state.members.find(m => m.status === "approved") || state.members[0];
+        if (fallback) {
+          try { localStorage.setItem(CURRENT_MEMBER_KEY, fallback.id); } catch (err) {}
+        }
+      }
+
+      window.location.href = "../member-portal/MemberPortal.html";
+    });
+
+    // 회원가입 제출 시 서버 API 전송 및 승인 대기 상태 표시
+    panelSignup.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("signup-name").value.trim();
+      const email = document.getElementById("signup-email").value.trim();
+      const ps = document.getElementById("signup-password").value;
+      if (name && email && ps) {
+        if (API_CONFIG.baseUrl) {
+          try {
+            await apiRequest(API_CONFIG.endpoints.signup, {
+              method: "POST",
+              body: JSON.stringify({ name, email, password: ps })
+            });
+          } catch (err) {
+            alert("서버 회원가입 요청 중 오류가 발생했습니다.");
+            return;
+          }
+        } else {
+          const state = loadLmsState();
+          const baseId = email.split("@")[0].replace(/[^a-zA-Z0-9_]/g, "") || "member";
+          const uniqueId = state.members.some(m => m.id === baseId) ? `${baseId}_${Math.floor(100 + Math.random() * 900)}` : baseId;
+          state.members.unshift({
+            name,
+            id: uniqueId,
+            ps,
+            email,
+            status: "pending",
+            allowedCategories: [],
+            watchTitle: "미시청",
+            watchProgress: 0
+          });
+          saveLmsState(state);
+        }
+      }
+      panelSignup.classList.add("hidden");
+      panelSignup.classList.remove("flex");
+      pendingState.classList.remove("hidden");
+      pendingState.classList.add("flex");
+    });
+
+    document.getElementById("back-to-login-btn").addEventListener("click", () => activateTab(true));
+
+    // 웹앱(PWA) 설치 프롬프트 & 안내 모달
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    const pwaModal = document.getElementById("pwa-modal");
+    document.getElementById("pwa-install-btn").addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        pwaModal.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("close-pwa-modal").addEventListener("click", () => pwaModal.classList.add("hidden"));
+    document.getElementById("confirm-pwa-modal").addEventListener("click", () => pwaModal.classList.add("hidden"));
+  </script>
+
+  <!-- 웹앱 설치 안내 모달 -->
+  <div id="pwa-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title" class="hidden fixed inset-0 z-50 bg-inverse-surface/60 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex w-8 h-8 rounded-full overflow-hidden shrink-0"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDQpY7GvJ9vuyqvwvNJwakaDR3B5OQyEFL_flw1y2od7eM9UgjPqhhnoTErV94DMAH4nmIJVEdw_mMNAs_Dh9hdtgHc67lj3m2ubXMnWBZx_p5abFya2H4E3COhw0voJuPi-BEjlAhTcsJq8yo7j9TarjWoV5xIdqRFXLINNdIY4_zjk-ISnUh3PDustpfeSVLs72CAu0AjF4IQyIPPKhdgvJAocz4csZduyBMtyP0ytOSioYL9p1-QZw" alt="T&amp;B 로고" class="w-full h-full object-contain"></span>
+          <h2 id="pwa-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">T&amp;BEDU LMS 웹앱 설치</h2>
+        </div>
+        <button id="close-pwa-modal" type="button" aria-label="닫기" class="p-1 rounded-full hover:bg-surface-container-low text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+        PC나 스마트폰 홈 화면에 앱처럼 설치해 바로 접속할 수 있습니다.
+      </p>
+      <ul class="flex flex-col gap-gutter-xs bg-surface-container-low rounded-md p-gutter-md font-body text-body-md text-on-surface">
+        <li>• Chrome / Edge: 주소창 우측 <strong>설치(⊕)</strong> 아이콘 클릭</li>
+        <li>• iPhone Safari: 하단 <strong>공유(↑) → 홈 화면에 추가</strong> 선택</li>
+      </ul>
+      <button id="confirm-pwa-modal" type="button" class="w-full py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">확인</span>
+      </button>
+    </div>
+  </div>
+
+
+</body></html>
